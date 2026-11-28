@@ -72,8 +72,9 @@
 
 .hero-media {
   display: grid;
-  gap: var(--space-4);
-  align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: end;
 }
 
 .hero-media__screen {
@@ -85,8 +86,7 @@
 }
 
 .hero-media .portrait {
-  width: min(100%, 18rem);
-  justify-self: end;
+  width: 100%;
 }
 
 .project-list {
@@ -259,12 +259,7 @@
 
 @media (min-width: 48rem) {
   .hero-media {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    align-items: end;
-  }
-
-  .hero-media .portrait {
-    width: 100%;
+    gap: var(--space-4);
   }
 
   .case-gallery--pair {

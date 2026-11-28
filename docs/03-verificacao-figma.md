@@ -159,7 +159,7 @@ Pedido do titular: manter na home a tela de sistema que aparece ao lado da foto 
 |---|---|
 | `assets/images/home/tela-automacoes.webp` | Nova imagem WebP 920×544 gerada da imagem 002 do PDF; RMSE `0,0044` contra a origem |
 | `index.html` | `.hero-media` com a tela à esquerda e o retrato à direita, após o link “Esse sou eu ↓” |
-| `css/components.css` | Grid de duas colunas em 768 px+ (`2fr / 1fr`, compatível com 920:472 do frame) e empilhamento em 375 px; gap de `--space-4` (16 px, igual ao frame) |
+| `css/components.css` | Grid de duas colunas em 768 px+ (`2fr / 1fr`, compatível com 920:472 do frame) e empilhamento em 375 px; gap de `--space-4` (16 px, igual ao frame). **Posteriormente alterado na §10:** as imagens passaram a ficar lado a lado em todas as larguras, por decisão do titular |
 
 O texto da interface está dentro da imagem; não foi transcrito como HTML para não duplicar conteúdo nem inventar rótulos. O `alt` descreve a tela de forma genérica e segue sujeito à revisão B8.
 
@@ -179,7 +179,7 @@ Verificação de `https://matheus-oliveira.onrender.com/index.html` e das 5 pág
 
 ## 10. Comportamento responsivo das duas imagens da home (28/11/2026)
 
-Pedido do titular: verificar tela de automações e retrato em diferentes resoluções e escolher a melhor forma de usá-los. Nenhum arquivo de imagem foi alterado nesta rodada; a mudança é apenas de CSS.
+Pedido do titular: verificar tela de automações e retrato em diferentes resoluções e escolher a melhor forma de usá-los. Nenhum arquivo de imagem foi alterado nesta rodada; a mudança é apenas de CSS. Após a medição, o titular decidiu que as duas imagens devem permanecer **sempre uma ao lado da outra**, inclusive no celular; a opção de empilhá-las no mobile foi descartada.
 
 ### 10.1 Problema medido
 
@@ -200,18 +200,19 @@ O problema vinha do título, não das imagens: elas apenas herdavam a largura do
 | Arquivo | Mudança |
 |---|---|
 | `css/tokens.css` | `--font-size-hero` passou de `clamp(3rem, 6.5vw, 5.875rem)` para `clamp(2.375rem, 6.5vw, 5.875rem)` (38 px no piso; 94 px em 1440 px). O texto continua quebrando só em espaços — sem `overflow-wrap` que corte palavras. |
-| `css/components.css` | `.hero-media .portrait` limitado a `18rem` e alinhado à direita no mobile; a tela mantém `width:100%`. Em `min-width:48rem`, o retrato volta a preencher a coluna e o grid usa `align-items:end`. |
+| `css/components.css` | `.hero-media` usa `grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)` e `align-items:end` em **todas** as larguras; `.hero-media .portrait` tem `width:100%`. O gap é `--space-2` (8 px) abaixo de 768 px e `--space-4` (16 px) a partir de 768 px. |
 
 A geometria do frame exportado ajuda a escolher o alinhamento: o retrato aparece em `x≈703, y≈469, 743×991` e a tela em `x≈16, y≈784, 920×544` (coordenadas do PDF divididas por 1,5). Ou seja, o retrato é mais alto e começa acima da tela. `align-items:end` reproduz essa relação relativa sem sobrepor o texto do hero; a coluna `2fr/1fr` definida em T37 foi mantida para preservar a legibilidade da interface dentro da captura.
 
 ### 10.3 Resultado verificado
 
-| Largura | Tela | Retrato | `scrollWidth` = `clientWidth` |
-|---:|---:|---:|:---:|
-| 320 px | 280×166 | 280×373 | sim |
-| 360 px | 320×189 | 288×384 | sim |
-| 375 px | 335×198 | 288×384 | sim |
-| 768 px | 467×276 | 234×312 | sim |
-| 1280 px | 786×465 | 393×524 | sim |
+| Largura | Tela | Retrato | Lado a lado | `scrollWidth` = `clientWidth` |
+|---:|---:|---:|:---:|:---:|
+| 320 px | 181×107 | 91×121 | sim | sim |
+| 360 px | 208×123 | 104×139 | sim | sim |
+| 375 px | 218×129 | 109×145 | sim | sim |
+| 414 px | 244×144 | 122×163 | sim | sim |
+| 768 px | 467×276 | 234×312 | sim | sim |
+| 1280 px | 786×465 | 393×524 | sim | sim |
 
-Em 768 px e 1280 px as bases das duas imagens ficam alinhadas; no mobile a tela vem primeiro em largura total e o retrato aparece menor, à direita, sem competir com a captura. As 5 páginas foram medidas em 320/360/375/768/1280 px e nenhuma apresenta rolagem horizontal. HTML, imagens e links não foram alterados.
+Em todas as larguras as imagens ficam lado a lado e com as bases alinhadas. No mobile a tela recebe a maior parte da largura (181 px em 320 px e 218 px em 375 px) para preservar ao máximo a legibilidade da interface; o retrato fica proporcionalmente menor, sem crop do rosto e sem sair da margem. O gap é 8 px no mobile e 16 px a partir de 768 px. As 5 páginas foram medidas em 320/360/375/768/1280 px e nenhuma apresenta rolagem horizontal. HTML, imagens e links não foram alterados.
