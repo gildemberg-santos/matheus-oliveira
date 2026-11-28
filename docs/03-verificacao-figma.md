@@ -163,6 +163,8 @@ Pedido do titular: manter na home a tela de sistema que aparece ao lado da foto 
 
 O texto da interface está dentro da imagem; não foi transcrito como HTML para não duplicar conteúdo nem inventar rótulos. O `alt` descreve a tela de forma genérica e segue sujeito à revisão B8.
 
+**Ajuste de transparência (28/11/2026):** o titular forneceu `Reel de projetos.png` (920×544) com cantos arredondados e alpha; a versão anterior do WebP, gerada só da imagem do PDF, tinha os cantos em `rgb(2..3)` e aparecia escura em produção. O PNG foi convertido para WebP **lossless** com canal alpha preservado (`35 KB`, RMSE `0` contra o PNG composto sobre branco). Os cantos agora têm `alpha=0` e o antialiasing é branco, compatível com o fundo `#ffffff` da home. O PNG de origem não foi versionado para evitar duplicar a mesma imagem no repositório.
+
 ---
 
 ## 9. Auditoria do site publicado (28/11/2026)
