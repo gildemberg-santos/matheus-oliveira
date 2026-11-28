@@ -81,10 +81,20 @@
   --grid-gap: clamp(var(--space-5), 5vw, var(--space-9));
   --target-min: 2.75rem;                                /* 44 px de alvo de toque */
 
+  /* Botão-pílula "Mais sobre mim" (home): 204×52 px no frame 1440. */
+  --button-pill-padding-block: 0.875rem;                /* 14 px */
+  --button-pill-padding-inline: var(--space-6);          /* 32 px — largura final ~202 px */
+
+  /* Cards de projeto (home): degradê com cores do design system (orange/600 → neutral/950). */
+  --color-project-card-start: var(--orange-600);
+  --color-project-card-end: var(--neutral-950);
+  --project-card-gradient: linear-gradient(90deg, var(--color-project-card-start) 0%, var(--color-project-card-end) 100%);
+
   /* ---------------------------------------------------------------------
    * Forma
    * ------------------------------------------------------------------- */
   --radius-sm: 0.25rem;
+  --radius-card: 0.75rem;
   --radius-pill: 999px;
   --border-width: 1px;
 

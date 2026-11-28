@@ -43,19 +43,66 @@
   text-decoration: none;
 }
 
+.project-card__link {
+  gap: var(--space-2);
+  justify-self: end;
+  color: var(--color-text-inverse);
+  text-align: right;
+}
+
+.project-card__link:not(.project-card__link--pending) {
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-text-inverse);
+  border-radius: var(--radius-pill);
+}
+
+.project-card__link--pending {
+  color: var(--color-text-inverse);
+}
+
 .hero__link:hover,
 .project-card__link:hover,
 .case-back:hover {
   text-decoration: underline;
 }
 
-.hero > .hero__link {
-  justify-self: end;
+.hero__row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hero__row .hero__link {
+  justify-self: start;
+}
+
+/* Botão-pílula preto do bloco "01 / Sobre" na home, conforme o frame exportado. */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: var(--target-min);
+  padding: var(--button-pill-padding-block) var(--button-pill-padding-inline);
+  border-radius: var(--radius-pill);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-body);
+  text-decoration: none;
+}
+
+.pill-link:hover {
+  text-decoration: underline;
 }
 
 .section-heading {
   font-size: var(--font-size-section);
   max-width: 20ch;
+}
+
+/* Reduz o espaço até a lista de cards sem alterar o gap do rótulo acima. */
+.section-heading--portfolio {
+  margin-bottom: calc(var(--space-4) * -1);
 }
 
 .lead {
@@ -90,18 +137,33 @@
 }
 
 .project-list {
-  border-top: var(--border-width) solid var(--color-border-subtle);
+  display: grid;
+  gap: var(--space-4);
 }
 
 .project-card {
   display: grid;
   gap: var(--space-3);
-  padding-block: var(--space-7);
-  border-bottom: var(--border-width) solid var(--color-border-subtle);
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--project-card-gradient);
+  background-size: 180% 180%;
+  color: var(--color-text-inverse);
+  animation: project-card-gradient 12s ease-in-out infinite alternate;
+}
+
+@keyframes project-card-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 100% 50%;
+  }
 }
 
 .project-card__meta {
-  color: var(--color-text-secondary);
+  color: var(--color-text-inverse);
   font-size: var(--font-size-label);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -112,11 +174,12 @@
   font-size: var(--font-size-card);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-heading);
+  color: var(--color-text-inverse);
 }
 
 .project-card__description {
   max-width: 52ch;
-  color: var(--color-text-secondary);
+  color: var(--color-text-inverse);
 }
 
 .tag-list {
@@ -258,6 +321,16 @@
 }
 
 @media (min-width: 48rem) {
+  .hero__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-6);
+  }
+
+  .hero__row .hero__link {
+    justify-self: end;
+  }
+
   .hero-media {
     gap: var(--space-4);
   }
@@ -270,5 +343,12 @@
     grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1fr);
     align-items: baseline;
     gap: var(--space-4);
+  }
+}
+
+/* A regra global de reduced motion em base.css tem especificidade menor que .project-card. */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    animation: none;
   }
 }

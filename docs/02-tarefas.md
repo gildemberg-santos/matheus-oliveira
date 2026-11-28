@@ -12,8 +12,8 @@ Status: `[ ]` a fazer · `[~]` em andamento · `[x]` concluído · `[-]` bloquea
 | ID | Pendência | Impacto | Situação |
 |---|---|---|---|
 | B1 | Nome de exibição | Home, Sobre, cases e rodapé | **Resolvido:** Matheus Oliveira |
-| B2 | Texto dos cases "Unificando produtos" e "Seguro veicular" | Cards 03 e 05 da home e suas páginas | Aberto — cards fora da home até decisão |
-| B3 | URLs reais: LinkedIn, currículo, demo do ShopBot e link externo do WhatsApp Suite | CTAs externos e links auxiliares | Parcial — LinkedIn resolvido e registrado em `docs/00-inventario-pdfs.md`; faltam currículo, demo do ShopBot e link externo do WhatsApp Suite |
+| B2 | Conteúdo completo dos cases "Unificando produtos" e "Seguro veicular" | Páginas próprias dos cards 03 e 05 | Parcial — título, categoria e descrição dos cards foram fornecidos e já aparecem na home; faltam o conteúdo completo e a decisão de publicar as páginas. Card 05 já aponta para artigo externo confirmado |
+| B3 | URLs reais: LinkedIn, currículo, demo do ShopBot e link externo do WhatsApp Suite | CTAs externos e links auxiliares | Parcial — LinkedIn e artigo externo do card 05 resolvidos e registrados em `docs/00-inventario-pdfs.md`; faltam currículo, demo do ShopBot e link externo do WhatsApp Suite |
 | B4 | Fonte tipográfica | `css/tokens.css`, `assets/fonts/` | Aberto — pilha do sistema usada como provisória |
 | B5 | Domínio definitivo | `canonical`, Open Graph, `sitemap.xml`, `robots.txt` | Aberto |
 | B6 | Incluir ou não o case de onboarding (`Shopbot.pdf`) | Página extra | Aberto |
@@ -44,6 +44,7 @@ Status: `[ ]` a fazer · `[~]` em andamento · `[x]` concluído · `[-]` bloquea
 
 - [x] **T12** `index.html`: header, hero, intro e bloco `01 / SOBRE` com "Mais sobre mim". Nome corrigido, typos revisados e título do hero com as três linhas e o destaque "Product Designer" conforme referência visual confirmada.
 - [x] **T13** `index.html`: `02 / PORTFÓLIO` com os 3 cards com fonte aprovada (01, 02 e 04). Cards 03 e 05 fora até B2.
+- [x] **T13a** `index.html`: adicionar cards 03 e 05 com título/categoria/descrição fornecidos pelo titular; sem link falso, marcados como "Página do projeto em preparação" até B2 completo.
 - [x] **T14** `index.html`: faixa laranja com CTA interno e rodapé escuro com contato/copyright. LinkedIn publicado; demais CTAs externos pendentes exibidos como texto com aviso.
 - [x] **T15** Verificar home em 375/768/1280 px: console sem erro, sem rolagem horizontal, teclado e foco visíveis. Ver detalhes em "Verificação executada".
 
@@ -60,7 +61,7 @@ Status: `[ ]` a fazer · `[~]` em andamento · `[x]` concluído · `[-]` bloquea
 - [x] **T21** `projetos/whatsapp-suite/index.html` com texto integral do `Whats Suite.pdf`.
 - [x] **T22** `projetos/shopbot/index.html` com texto integral do `Shopbot-1.pdf`.
 - [-] **T23** `projetos/onboarding-ia/index.html` com texto do `Shopbot.pdf`. **Depende:** B6.
-- [-] **T24** `projetos/unificando-produtos/` e `projetos/seguro-veicular/`. **Depende:** B2.
+- [-] **T24** `projetos/unificando-produtos/` e `projetos/seguro-veicular/`. **Depende:** B2 (conteúdo completo dos cases).
 - [x] **T25** Posicionar imagens extraídas nas páginas de case com `width`, `height` e `loading="lazy"`. `alt=""` por enquanto, sujeito a B8.
 
 ## Fase 5 — Acabamento
@@ -112,3 +113,10 @@ Relatório completo em `docs/03-verificacao-figma.md`. Escopo definido pelo titu
 - [x] **T38** Auditoria do site publicado: `aria-label` da marca passou a incluir o texto visível “Product Designer” nas 5 páginas, eliminando `label-content-name-mismatch` (WCAG 2.5.3) apontado pelo axe.
 - [x] **T39** `tela-automacoes.webp` substituído pelo PNG fornecido pelo titular, convertido para WebP lossless com alpha; cantos arredondados deixaram de aparecer pretos em produção.
 - [x] **T40** Comportamento responsivo do par tela + retrato ajustado: `--font-size-hero` passa a 38 px no piso (elimina rolagem horizontal em 320/360 px) e as duas imagens ficam sempre lado a lado em `2fr/1fr`, com gap de 8 px no mobile, 16 px em 768 px+ e bases alinhadas. Ver `03-verificacao-figma.md`, §10.
+- [x] **T41** Link "Mais sobre mim ↗" da home transformado em botão-pílula preto com texto branco, conforme imagem do titular e medição do frame: nova classe `.pill-link`, tokens `--button-pill-*`, seta com `aria-hidden="true"` e gap de 8 px. "Esse sou eu ↓" permanece como link de texto. Verificado em 375/768/1280 px: 202 × 53 px no navegador (referência ~204 × 52 px no frame), sem rolagem horizontal, foco por teclado com contorno laranja de 3 px e contraste 21:1 entre texto branco e fundo preto.
+- [x] **T42** "Ver projeto ↗" alinhado à direita dos cards de projeto, abaixo da descrição, conforme solicitação do titular em 28/11/2026. `.project-card__link` recebeu `justify-self: end` e `text-align: right`; a mesma regra cobre o aviso "Página do projeto em preparação" dos cards 03 e 05. Verificado em 375/768/1280 px via CDP: os 5 links ficam a 32 px da borda direita do card (mesmo padding do card), abaixo da descrição, sem rolagem horizontal e sem erro no console.
+- [x] **T43** Borda branca aplicada aos links "Ver projeto ↗" em 28/11/2026: `1px solid var(--color-text-inverse)`, padding `var(--space-2) var(--space-4)` (8/16 px) e `var(--radius-pill)`. O aviso do card 03 continua sem borda porque não é link; o link externo do card 05 também recebe borda. Verificado via CDP em 375/768/1280 px: borda `rgb(255, 255, 255)` nos links reais, altura 44 px, alinhamento e posição mantidos, sem rolagem horizontal e sem erro no console.
+- [x] **T44** Card 05 ("Democratizando o acesso a seguro veicular") passou a ter "Ver projeto ↗" real para o artigo do Medium informado pelo titular em 28/11/2026, com `target="_blank"` e `rel="noopener noreferrer"`. URL registrada em `docs/00-inventario-pdfs.md`; conteúdo do artigo conferido via webfetch (título e autor conferem). `curl` recebeu 403 por bloqueio de bot do Medium, sem indicar URL inválida. Verificado via CDP em 375/768/1280 px: `href` exato, `target="_blank"`, `rel="noopener noreferrer"`, borda branca e altura 44 px no link do card 05; apenas o card 03 segue como texto sem link. Sem rolagem horizontal e sem erro no console.
+- [x] **T45** Separador visual de 8 px entre "Ver projeto" e a seta nos links dos cards, em 28/11/2026: texto e seta passaram a ser spans irmãos e `.project-card__link` recebeu `gap: var(--space-2)`, o mesmo token usado no botão-pílula da home. Verificado via CDP em 375/768/1280 px: distância de 8 px entre o fim do texto e o início da seta nos quatro links reais, alinhamento, borda e altura 44 px mantidos; sem rolagem horizontal e sem erro no console. A seta continua `aria-hidden="true"`, então o nome acessível segue "Ver projeto".
+- [x] **T46** Espaço abaixo de "Cases de trabalho" reduzido em 16 px (`--space-4`) em 28/11/2026, sem alterar o espaço entre o rótulo "02 / Portfólio" e o título. Nova classe `.section-heading--portfolio` aplicada ao `<h2>` com margem inferior negativa calculada do token. Verificado via CDP em 375/768/1280 px: distância título→lista passou de 64/64/102 px para 48/48/86 px; rótulo→título permaneceu 88/88/126 px, sem rolagem horizontal e sem erro no console.
+- [x] **T47** Espaçamento entre rótulo e título padronizado em 24 px em todos os pares `.section-label` + `<h2>` do site, conforme solicitação do titular em 28/11/2026. O portfólio passou a envolver rótulo e título no mesmo `<div>` usado em Sobre e nos cases, eliminando o gap extra da grade; a redução de 16 px abaixo de "Cases de trabalho" (T46) foi mantida. Verificado via CDP em 375/768/1280 px nas 5 páginas: os 19 pares mediram 24 px, sem rolagem horizontal e sem erro no console.

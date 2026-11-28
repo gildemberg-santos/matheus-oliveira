@@ -2,7 +2,7 @@
 
 Portfólio pessoal de Matheus Oliveira: site estático em HTML, CSS e JavaScript vanilla, sem framework e sem build obrigatório.
 
-**Status em 28/11/2026:** fundação, home, página Sobre e 3 cases implementados e verificados em 375/768/1280 px, com favicon e Open Graph básico. Correções de coerência com o Figma aplicadas em 28/11/2026 (ver `docs/03-verificacao-figma.md`). Faltam URLs externas, fonte definitiva, domínio e o texto de 2 cases.
+**Status em 28/11/2026:** fundação, home, página Sobre e 3 cases implementados e verificados em 375/768/1280 px, com favicon e Open Graph básico. Correções de coerência com o Figma aplicadas em 28/11/2026 (ver `docs/03-verificacao-figma.md`). A home exibe 5 projetos; os cards 03 e 05 aguardam conteúdo completo para ganhar página própria. Faltam URLs externas, fonte definitiva e domínio.
 
 ## Executar localmente
 
@@ -16,11 +16,13 @@ Acesse `http://localhost:8000/`. Não há dependências de instalação na V1.
 
 | URL | Conteúdo |
 |---|---|
-| `/` | Hero, resumo Sobre, 3 cards com fonte aprovada, CTA e rodapé |
+| `/` | Hero, resumo Sobre, 5 projetos no portfólio, CTA e rodapé |
 | `/sobre/` | Trajetória, "+7 anos", timeline 2019–2026 e propósito |
 | `/projetos/follow-up-24h/` | Case Follow-up |
 | `/projetos/whatsapp-suite/` | Case WhatsApp Suite |
 | `/projetos/shopbot/` | Case Shopbot |
+
+Nos cards do portfólio, "Ver projeto ↗" fica alinhado à direita, logo abaixo da descrição, com borda branca em formato de pílula e 8 px entre o texto e a seta; o aviso do card 03 segue o mesmo alinhamento, mas sem borda por não ser link. O card 05 abre o artigo externo em nova aba. O rótulo de cada seção fica a 24 px do título em todas as páginas, e o espaço abaixo de "Cases de trabalho" foi reduzido em 16 px.
 
 ## Documentação
 
@@ -49,8 +51,8 @@ system deginer/            PDFs de origem, somente leitura
 
 ## Pendências
 
-- **B2:** texto aprovado dos cases "Unificando produtos" e "Seguro veicular" — por isso não há cards/páginas para eles.
-- **B3:** LinkedIn resolvido (`https://www.linkedin.com/in/matheus-oliveira-b61917142/`). Faltam currículo, demo do ShopBot e link externo do WhatsApp Suite; esses trechos aparecem como texto com aviso visível, nunca como link falso.
+- **B2:** cards 03 ("Tudo em um único lugar — Unificando produtos") e 05 ("Democratizando o acesso a seguro veicular") já aparecem na home com título/categoria/descrição fornecidos pelo titular. Ainda falta o conteúdo completo para criar as páginas próprias em `projetos/unificando-produtos/` e `projetos/seguro-veicular/`. O card 05 já leva ao artigo externo confirmado; o card 03 exibe "Página do projeto em preparação" em vez de link falso.
+- **B3:** LinkedIn resolvido (`https://www.linkedin.com/in/matheus-oliveira-b61917142/`) e artigo externo do card 05 resolvido. Faltam currículo, demo do ShopBot e link externo do WhatsApp Suite; esses trechos aparecem como texto com aviso visível, nunca como link falso.
 - **B4:** fonte tipográfica definitiva. Hoje a pilha do sistema é usada como provisória.
 - **B5:** domínio para `canonical`, `og:image`, `sitemap.xml` e `robots.txt`. `og:title`, `og:description`, `og:type` e `og:locale` já estão presentes sem URL inventada.
 - **B6:** decidir se o case extra de onboarding (`Shopbot.pdf`) entra no site.

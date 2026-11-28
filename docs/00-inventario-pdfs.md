@@ -103,7 +103,7 @@ Estrutura declarada no próprio PDF: **Primitivas → Cores semânticas → Elem
 1. Header: "Voltar para página anterior" (15), logo (20), nav `Projetos / Sobre / Contato ↗` (17).
 2. Hero (94): "Olá, sou Matheus Almeida — Product Designer para pessoas, produtos e novas possibilidades." → **corrigir para Matheus Oliveira**. Tratamento visual confirmado pelo titular em 25/11/2026: três linhas; linhas 1 e 3 em `text/muted` (`neutral/500`), linha 2 com "Product Designer" em `text/primary` (`neutral/950`) e o restante em `text/muted`.
 3. Introdução (21): "+7 anos construindo soluções simples..." e "Esse sou eu ↓".
-4. `01 / SOBRE` (13): manchete "Ideias em movimento." (68), texto (30), link "Mais sobre mim ↗" (16).
+4. `01 / SOBRE` (13): manchete "Ideias em movimento." (68), texto (30), link "Mais sobre mim ↗" (16) dentro de botão-pílula preto (`#000000`) com texto branco (`#FFFFFF`), ~204 × 52 px no frame 1440 e raio de 26 px — confirmado por medição do PDF e pelo titular em 28/11/2026.
 5. `02 / PORTFÓLIO` (13): "Cases de trabalho" (88) e 5 cards (título 56, categoria 14/17, descrição 21, "Ver projeto ↗" 16).
 6. Rodapé escuro com CTA (78/72), "Fale comigo pelo LinkedIn" (32), localização/disponibilidade (18), copyright (14), "Voltar ao topo ↑".
 
@@ -178,9 +178,9 @@ Resumo dos números publicados nos cases:
 |---|---|
 | Nome de exibição | **Definido:** Matheus Oliveira em todo o site |
 | Mapa de páginas | **Definido:** `Desktop-1` = home; `Desktop` = Sobre |
-| Cases sem PDF | **Pendente:** fornecer texto aprovado; cards 03 e 05 ficaram fora da home |
+| Cases sem PDF | **Parcial:** card 03 aguarda conteúdo completo; card 05 segue sem página própria, mas "Ver projeto" aponta para o artigo externo confirmado |
 | Case de onboarding | **Pendente:** incluir como página própria ou manter fora |
-| URLs de CTAs e links | Links internos, "Ver projeto" e LinkedIn resolvidos; pendentes currículo, demo do ShopBot e link externo do WhatsApp Suite |
+| URLs de CTAs e links | Links internos, "Ver projeto", LinkedIn e artigo externo do card 05 resolvidos; pendentes currículo, demo do ShopBot e link externo do WhatsApp Suite |
 | Fonte tipográfica | **Pendente:** pilha do sistema como provisória; sugestão Inter self-hosted |
 | Domínio, `canonical`, `og:image`, `sitemap.xml` | **Pendente:** necessário para URL absoluta; favicon e `og:title`/`og:description`/`og:type`/`og:locale` já presentes |
 | Uso das imagens dos PDFs | Extraídas e convertidas para WebP em `assets/images/`; descrições de `alt` aguardam revisão do titular |
@@ -190,6 +190,7 @@ Resumo dos números publicados nos cases:
 | Destino | URL | Registro |
 |---|---|---|
 | LinkedIn | `https://www.linkedin.com/in/matheus-oliveira-b61917142/` | Informada pelo titular em 25/11/2026; usada no rodapé das 5 páginas e em "Meu LinkedIn" na página Sobre |
+| Artigo "Democratizando e agilizando a assistência veicular com a VW Play" | `https://medium.com/@matheuuusalmeida98/democratizando-e-agilizando-a-assist%C3%AAncia-veicular-com-a-vw-play-27e5518b2b72` | Informado pelo titular em 28/11/2026; usado no "Ver projeto ↗" do card 05 da home com `target="_blank"` e `rel="noopener noreferrer"`. Conteúdo conferido via webfetch; `curl` recebeu 403 do Medium por bloqueio a bots |
 
 ---
 

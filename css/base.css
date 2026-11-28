@@ -71,7 +71,8 @@ button {
 }
 
 .site-footer :focus-visible,
-.cta-band :focus-visible {
+.cta-band :focus-visible,
+.project-card :focus-visible {
   outline-color: var(--color-focus-inverse);
 }
 

@@ -7,7 +7,7 @@
 
 > Este arquivo é a fonte de verdade para agentes de código e para quem trabalhar no projeto. Leia inteiro antes de editar. Em caso de conflito, prevalece nesta ordem: **1)** este arquivo; **2)** `README.md`; **3)** decisões registradas em `docs/`.
 >
-> **Estado atual:** fundação, home, página Sobre e 3 cases implementados em HTML/CSS/JS puro e verificados em 375/768/1280 px, com favicon e Open Graph básico. Ainda faltam URLs externas, fonte definitiva, domínio e texto de 2 cases. Seções marcadas como planejadas neste arquivo continuam como contrato, não como código existente.
+> **Estado atual:** fundação, home, página Sobre e 3 cases implementados em HTML/CSS/JS puro e verificados em 375/768/1280 px, com favicon e Open Graph básico. A home exibe 5 projetos; os cards 03 e 05 aguardam conteúdo completo para ganhar página própria. Ainda faltam URLs externas, fonte definitiva e domínio. Seções marcadas como planejadas neste arquivo continuam como contrato, não como código existente.
 
 ---
 
@@ -271,9 +271,13 @@ Uma entrega só termina quando:
 | Nome de exibição | **Definido:** Matheus Oliveira em todo o site |
 | Mapa de páginas | **Definido:** `Desktop-1` = home; `Desktop` = Sobre |
 | Tratamento visual do hero | **Definido:** três linhas; "Product Designer" em `text/primary` e os demais trechos em `text/muted`, conforme referência enviada pelo titular em 25/11/2026 |
-| Texto dos cases "Unificando produtos" e "Seguro veicular" | Pendente — fornecer pelo titular ou retirar os cards da home |
+| Link "Mais sobre mim ↗" na home | **Definido em 28/11/2026:** botão-pílula preto (`background/inverse`) com texto branco (`text/inverse`), 16 px, raio total e ~204×52 px no frame 1440, conforme imagem enviada pelo titular e PDF de origem. Implementado com `.pill-link` e tokens `--button-pill-*`; não altera "Esse sou eu ↓" |
+| Cards de projeto (home) | **Definido em 28/11/2026:** animação restrita ao movimento do degradê (`background-position`), sem brilho que segue o cursor nem elevação no hover. Degradê usa apenas cores do design system (`orange/600` → `neutral/950`); textos dos cards usam `text/inverse` para contraste AA sobre o trecho laranja |
+| Link "Ver projeto ↗" nos cards | **Definido em 28/11/2026:** alinhado à direita do card, logo abaixo da descrição, com borda branca de 1 px, padding 8/16 px, raio de pílula e separador de 8 px (`--space-2`) entre "Ver projeto" e a seta; a mesma regra de alinhamento vale para o texto "Página do projeto em preparação" do card 03, que permanece sem borda por não ser link. Implementado em `.project-card__link` com `justify-self: end`, `text-align: right` e `gap`, e borda apenas nos links reais, inclusive o link externo do card 05 |
+| Espaçamento rótulo + título | **Definido em 28/11/2026:** 24 px entre `.section-label` e o título em todas as páginas (home, Sobre e 3 cases). O portfólio passou a agrupar rótulo e `<h2>` no mesmo `<div>` usado nos demais trechos; o espaço abaixo de "Cases de trabalho" segue reduzido em 16 px (`--space-4`) via `.section-heading--portfolio` |
+| Conteúdo completo dos cases "Unificando produtos" e "Seguro veicular" | Parcial — cards 03 e 05 já estão na home com título/categoria/descrição fornecidos; faltam conteúdo completo e páginas próprias. O card 05 leva ao artigo externo confirmado, sem página local |
 | Case de onboarding (`Shopbot.pdf`) | A decidir — incluir como página própria ou manter fora |
-| URLs de CTAs e links | Links internos, "Ver projeto" e LinkedIn resolvidos (`https://www.linkedin.com/in/matheus-oliveira-b61917142/`); pendentes currículo, demo do ShopBot e link externo do WhatsApp Suite (B3) |
+| URLs de CTAs e links | Links internos, "Ver projeto", LinkedIn (`https://www.linkedin.com/in/matheus-oliveira-b61917142/`) e artigo externo do card 05 (Medium, informado em 28/11/2026) resolvidos; pendentes currículo, demo do ShopBot e link externo do WhatsApp Suite (B3) |
 | Fonte tipográfica | A decidir — pilha do sistema usada como provisória; sugestão: Inter self-hosted |
 | Retrato da home | **Definido em 28/11/2026:** usar a imagem 006 (3024×4032) do frame `Portfólio · Desktop-1`, reamostrada para 768×1024; a imagem anterior (604×720) era um veículo, não a foto de apresentação |
 | Tela do sistema na home | **Definido em 28/11/2026:** manter a tela de automações (imagem 002 do frame) ao lado do retrato; versão final em WebP lossless com cantos arredondados transparentes, sem fundo preto. As duas imagens ficam **sempre lado a lado**, em duas colunas (`2fr/1fr`) com as bases alinhadas; no mobile o gap é reduzido para 8 px para aproveitar a largura |

@@ -1,7 +1,7 @@
 # 01 — Plano de implementação
 
 **Versão:** 1.0 · **Atualizado em:** 25/11/2026
-**Status:** fases 1–4 executadas para as páginas com fonte disponível; home, Sobre e 3 cases implementados e verificados em 375/768/1280 px. Fase 5 parcial (title/description, Open Graph básico e favicon prontos; canonical, og:image e sitemap dependem de domínio).
+**Status:** fases 1–4 executadas para as páginas com fonte disponível; home, Sobre e 3 cases implementados e verificados em 375/768/1280 px. A home exibe 5 projetos; os cards 03 e 05 têm título/categoria/descrição aprovados, mas aguardam conteúdo completo para ganhar página própria. Fase 5 parcial (title/description, Open Graph básico e favicon prontos; canonical, og:image e sitemap dependem de domínio).
 
 > este documento responde "como montar". O inventário das referências está em `00-inventario-pdfs.md`; as unidades de trabalho em `02-tarefas.md`. Em caso de conflito, prevalece `AGENTS.md`.
 
@@ -28,10 +28,10 @@
 | `/projetos/whatsapp-suite/` | Case WhatsApp Suite | `Whats Suite.pdf` |
 | `/projetos/shopbot/` | Case Shopbot | `Shopbot-1.pdf` |
 | `/projetos/onboarding-ia/` | Case de onboarding (se aprovado) | `Shopbot.pdf` |
-| `/projetos/unificando-produtos/` | Card 03 da home | **sem PDF — aguardando conteúdo** |
-| `/projetos/seguro-veicular/` | Card 05 da home | **sem PDF — aguardando conteúdo** |
+| `/projetos/unificando-produtos/` | Card 03 da home | **sem PDF — aguardando conteúdo completo** |
+| `/projetos/seguro-veicular/` | Card 05 da home | **sem PDF — aguardando conteúdo completo** |
 
-Páginas ausentes não são publicadas com texto inventado. Se o titular não fornecer o conteúdo, os cards 03 e 05 saem da home na implementação.
+Páginas ausentes não são publicadas com texto inventado. Os cards 03 e 05 já aparecem na home com título, categoria e descrição fornecidos pelo titular; o card 03 segue sem link, enquanto o card 05 aponta para o artigo externo confirmado pelo titular, sem página própria no site.
 
 ---
 
