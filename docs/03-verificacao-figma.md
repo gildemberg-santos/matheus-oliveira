@@ -174,3 +174,44 @@ Verificação de `https://matheus-oliveira.onrender.com/index.html` e das 5 pág
 **Irregularidade corrigida:** o link da marca tinha `aria-label="Matheus Oliveira — página inicial"`, que não continha o texto visível “Product Designer” — axe `label-content-name-mismatch` (WCAG 2.5.3, impacto *serious*) nas 5 páginas. O `aria-label` passou a ser `"Product Designer Matheus Oliveira — página inicial"`. Após a mudança, o nome acessível contém o texto visível e o Lighthouse não reporta mais a falha.
 
 **Pendências sem mudança:** `og:image` e `canonical` (dependem do domínio definitivo, B5), `alt` do retrato (B8) e validação visual final com o titular (T36).
+
+---
+
+## 10. Comportamento responsivo das duas imagens da home (28/11/2026)
+
+Pedido do titular: verificar tela de automações e retrato em diferentes resoluções e escolher a melhor forma de usá-los. Nenhum arquivo de imagem foi alterado nesta rodada; a mudança é apenas de CSS.
+
+### 10.1 Problema medido
+
+Com o CSS anterior, o título do hero tinha piso de `3rem` (48 px). A palavra “possibilidades.” impunha `min-content` de ≈352 px ao grid, fazendo o `.hero` e o `.hero-media` ultrapassarem a margem da página:
+
+| Largura | `scrollWidth` antes | `clientWidth` | Situação |
+|---:|---:|---:|---|
+| 320 px | 372 px | 320 px | rolagem horizontal; tela 352×208 e retrato 352×470 |
+| 360 px | 372 px | 360 px | rolagem horizontal |
+| 375 px | 375 px | 375 px | sem rolagem, mas retrato com 470 px de altura |
+| 768 px | 768 px | 768 px | sem rolagem; tela 467×276 e retrato 234×312 |
+| 1280 px | 1280 px | 1280 px | sem rolagem; tela 786×465 e retrato 393×524 |
+
+O problema vinha do título, não das imagens: elas apenas herdavam a largura do grid.
+
+### 10.2 Decisão aplicada
+
+| Arquivo | Mudança |
+|---|---|
+| `css/tokens.css` | `--font-size-hero` passou de `clamp(3rem, 6.5vw, 5.875rem)` para `clamp(2.375rem, 6.5vw, 5.875rem)` (38 px no piso; 94 px em 1440 px). O texto continua quebrando só em espaços — sem `overflow-wrap` que corte palavras. |
+| `css/components.css` | `.hero-media .portrait` limitado a `18rem` e alinhado à direita no mobile; a tela mantém `width:100%`. Em `min-width:48rem`, o retrato volta a preencher a coluna e o grid usa `align-items:end`. |
+
+A geometria do frame exportado ajuda a escolher o alinhamento: o retrato aparece em `x≈703, y≈469, 743×991` e a tela em `x≈16, y≈784, 920×544` (coordenadas do PDF divididas por 1,5). Ou seja, o retrato é mais alto e começa acima da tela. `align-items:end` reproduz essa relação relativa sem sobrepor o texto do hero; a coluna `2fr/1fr` definida em T37 foi mantida para preservar a legibilidade da interface dentro da captura.
+
+### 10.3 Resultado verificado
+
+| Largura | Tela | Retrato | `scrollWidth` = `clientWidth` |
+|---:|---:|---:|:---:|
+| 320 px | 280×166 | 280×373 | sim |
+| 360 px | 320×189 | 288×384 | sim |
+| 375 px | 335×198 | 288×384 | sim |
+| 768 px | 467×276 | 234×312 | sim |
+| 1280 px | 786×465 | 393×524 | sim |
+
+Em 768 px e 1280 px as bases das duas imagens ficam alinhadas; no mobile a tela vem primeiro em largura total e o retrato aparece menor, à direita, sem competir com a captura. As 5 páginas foram medidas em 320/360/375/768/1280 px e nenhuma apresenta rolagem horizontal. HTML, imagens e links não foram alterados.
