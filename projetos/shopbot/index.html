@@ -39,7 +39,7 @@
 
   <main id="conteudo">
     <section class="section case-hero" aria-labelledby="titulo-case">
-      <div class="section__inner">
+      <div class="section__inner case-hero__inner">
         <a class="case-back" href="../../#portfolio">← Voltar para página anterior</a>
         <h1 class="case-hero__title" id="titulo-case">Shopbot — Agente de IA para lojas virtuais</h1>
         <p class="case-hero__subtitle">Inteligência Artificial respondendo e recomendando produtos.</p>
@@ -53,9 +53,11 @@
     </section>
 
     <section class="section" aria-label="Imagens do projeto">
-      <div class="section__inner case-gallery">
-        <figure><img src="../../assets/images/cases/shopbot-01.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></figure>
-        <figure><img src="../../assets/images/cases/shopbot-02.webp" width="753" height="544" alt="" loading="lazy" decoding="async"></figure>
+      <div class="section__inner">
+        <div class="case-banner case-banner--two" data-case-banner>
+          <figure data-position="lead"><img src="../../assets/images/cases/shopbot-01.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></figure>
+          <figure data-position="side"><img src="../../assets/images/cases/shopbot-02.webp" width="753" height="544" alt="" loading="lazy" decoding="async"></figure>
+        </div>
       </div>
     </section>
 
@@ -169,21 +171,25 @@
 
     <section class="section" aria-label="Voltar aos projetos">
       <div class="section__inner">
-        <a class="case-back" href="../../#portfolio">VOLTAR ↑</a>
+        <a class="case-back case-back--pill" href="../../#portfolio">VOLTAR ↑</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="contato">
+    <div class="site-footer__cta">
+      <p class="site-footer__cta-title">Vamos criar juntos?</p>
+    </div>
     <div class="site-footer__inner">
       <div class="site-footer__grid">
         <div>
-          <p class="site-footer__label">Contato</p>
-          <p class="site-footer__title">Vamos criar juntos?</p>
-          <p class="site-footer__title"><span>Conecte-se pelo LinkedIn</span></p>
+          <p class="site-footer__title">Conecte-se.
+            <span class="site-footer__line">pelo <a class="site-footer__link" href="https://www.linkedin.com/in/matheus-oliveira-b61917142/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></span>
+          </p>
         </div>
         <div>
-          <a class="site-footer__contact" href="https://www.linkedin.com/in/matheus-oliveira-b61917142/" target="_blank" rel="noopener noreferrer">Fale comigo pelo LinkedIn <span aria-hidden="true">↗</span></a>
+          <p class="site-footer__label">Contato</p>
+          <p class="site-footer__contact">Fale comigo pelo LinkedIn</p>
           <p class="site-footer__info">Santa Bárbara D'Oeste - SP<br>Disponível para novos projetos (híbrido na região de Campinas e remoto para todos os lugares).</p>
         </div>
       </div>

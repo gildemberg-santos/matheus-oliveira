@@ -39,7 +39,7 @@
 
   <main id="conteudo">
     <section class="section case-hero" aria-labelledby="titulo-case">
-      <div class="section__inner">
+      <div class="section__inner case-hero__inner">
         <a class="case-back" href="../../#portfolio">← Voltar para página anterior</a>
         <h1 class="case-hero__title" id="titulo-case">Sistema de Follow-up para além da janela de 24 horas</h1>
         <p class="case-hero__subtitle">Sequência de mensagens para reengajar leads durante o atendimento.</p>
@@ -54,17 +54,20 @@
     </section>
 
     <section class="section" aria-label="Imagens do projeto">
-      <div class="section__inner case-gallery">
-        <figure><img src="../../assets/images/cases/follow-up-01.webp" width="1400" height="940" alt="" loading="lazy" decoding="async"></figure>
-        <figure><img src="../../assets/images/cases/follow-up-02.webp" width="1200" height="1920" alt="" loading="lazy" decoding="async"></figure>
-        <figure><img src="../../assets/images/cases/follow-up-03.webp" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
-        <figure><img src="../../assets/images/cases/follow-up-04.webp" width="1400" height="940" alt="" loading="lazy" decoding="async"></figure>
+      <div class="section__inner">
+        <div class="case-banner" data-case-banner>
+          <figure data-position="lead"><img src="../../assets/images/cases/follow-up-01.webp" width="1400" height="940" alt="" loading="lazy" decoding="async"></figure>
+          <figure data-position="top"><img src="../../assets/images/cases/follow-up-02.webp" width="1200" height="1920" alt="" loading="lazy" decoding="async"></figure>
+          <figure data-position="bottom-left"><img src="../../assets/images/cases/follow-up-03.webp" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
+          <figure data-position="bottom-right"><img src="../../assets/images/cases/follow-up-04.webp" width="1400" height="940" alt="" loading="lazy" decoding="async"></figure>
+        </div>
       </div>
     </section>
 
-    <section class="cta-band" aria-label="Projeto relacionado">
-      <div class="cta-band__inner">
-        <a class="cta-band__link" href="../whatsapp-suite/">Conheça o WhatsApp Suite <span aria-hidden="true">↗</span></a>
+    <section class="cta-band" aria-label="Conheça o WhatsApp Suite">
+      <div class="cta-band__inner cta-band__inner--split">
+        <h2 class="cta-band__title">Conheça o WhatsApp Suite</h2>
+        <a class="cta-band__note cta-band__note-link pill-link" href="../whatsapp-suite/"><span>Conheça o WhatsApp</span><span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -72,7 +75,7 @@
       <div class="section__inner split">
         <div>
           <p class="section-label">01 / Problema</p>
-          <h2 class="case-section__title" id="titulo-problema">Resgatar leads que não retornaram</h2>
+          <h2 class="case-section__title" id="titulo-problema">Resgatar leads que não retornaram o contato</h2>
         </div>
         <div class="case-section__body">
           <p>Nossos clientes estavam com envios de mensagens fora do período determinado pela Meta de 24 horas. Dentro desse período, pode-se receber mensagens livres e o envio das mensagens entra na franquia de 1.000 disparos disponibilizados pela empresa do WhatsApp. Naquele momento, nossa plataforma não tinha uma solução para além das 24 horas e para envios de campanhas únicas, o que levava à frustração da base de clientes na tentativa de reengajamentos e a potenciais perdas de vendas por falta desse recurso.</p>
@@ -153,21 +156,25 @@
 
     <section class="section" aria-label="Voltar aos projetos">
       <div class="section__inner">
-        <a class="case-back" href="../../#portfolio">VOLTAR ↑</a>
+        <a class="case-back case-back--pill" href="../../#portfolio">VOLTAR ↑</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="contato">
+    <div class="site-footer__cta">
+      <p class="site-footer__cta-title">Vamos criar juntos?</p>
+    </div>
     <div class="site-footer__inner">
       <div class="site-footer__grid">
         <div>
-          <p class="site-footer__label">Contato</p>
-          <p class="site-footer__title">Vamos criar juntos?</p>
-          <p class="site-footer__title"><span>Conecte-se pelo LinkedIn</span></p>
+          <p class="site-footer__title">Conecte-se.
+            <span class="site-footer__line">pelo <a class="site-footer__link" href="https://www.linkedin.com/in/matheus-oliveira-b61917142/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></span>
+          </p>
         </div>
         <div>
-          <a class="site-footer__contact" href="https://www.linkedin.com/in/matheus-oliveira-b61917142/" target="_blank" rel="noopener noreferrer">Fale comigo pelo LinkedIn <span aria-hidden="true">↗</span></a>
+          <p class="site-footer__label">Contato</p>
+          <p class="site-footer__contact">Fale comigo pelo LinkedIn</p>
           <p class="site-footer__info">Santa Bárbara D'Oeste - SP<br>Disponível para novos projetos (híbrido na região de Campinas e remoto para todos os lugares).</p>
         </div>
       </div>

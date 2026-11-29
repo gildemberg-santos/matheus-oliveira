@@ -85,6 +85,16 @@
   --button-pill-padding-block: 0.875rem;                /* 14 px */
   --button-pill-padding-inline: var(--space-6);          /* 32 px — largura final ~202 px */
 
+  /* Cabeçalho dos cases: hierarquia medida no frame 1440 — "Voltar" afastado,
+   * título próximo do subtítulo e tags um pouco abaixo do subtítulo. */
+  --case-hero-back-gap: clamp(var(--space-3), 2vw, var(--space-5));
+  --case-hero-title-gap: clamp(var(--space-5), 3.4vw, var(--space-7));
+  --case-hero-subtitle-gap: clamp(var(--space-5), 3.9vw, var(--space-8));
+
+  /* Banner de imagens dos cases: colagem em grid, sem JavaScript. */
+  --case-banner-height: clamp(20rem, 34vw, 30rem);
+  --case-banner-row-mobile: clamp(7rem, 20vw, 11rem);
+
   /* Cards de projeto (home): degradê com cores do design system (orange/600 → neutral/950). */
   --color-project-card-start: var(--orange-600);
   --color-project-card-end: var(--neutral-950);
