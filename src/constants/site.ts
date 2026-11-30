@@ -16,7 +16,5 @@ export const SITE = {
 export const NAV_ITEMS = [
   { label: 'Projetos', href: '/projetos' },
   { label: 'Sobre', href: '/sobre' },
-  { label: 'Experiência', href: '/experiencia' },
-  { label: 'Blog', href: '/blog' },
   { label: 'Contato', href: '/contato' },
 ] as const
