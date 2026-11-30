@@ -15,12 +15,17 @@ export function About() {
       <section className="py-[var(--section-space)]" aria-labelledby="titulo-sobre">
         <Container>
           <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
-            <h1
-              id="titulo-sobre"
-              className="max-w-[18ch] text-[clamp(2.375rem,6.5vw,5.875rem)] leading-[1.05] font-semibold"
-            >
-              {PROFILE.aboutPage.title}
-            </h1>
+            <div>
+              <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
+                Sobre
+              </p>
+              <h1
+                id="titulo-sobre"
+                className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
+              >
+                Sobre
+              </h1>
+            </div>
             <div className="grid gap-8">
               <img
                 className="w-full max-w-[28rem] justify-self-end"
@@ -32,6 +37,9 @@ export function About() {
                 decoding="async"
               />
               <div className="text-text-secondary grid max-w-[62ch] gap-6">
+                <p className="text-text-primary text-[clamp(1.25rem,2vw,1.875rem)] leading-[1.45] font-medium">
+                  {PROFILE.aboutPage.title}
+                </p>
                 {PROFILE.aboutPage.intro.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
