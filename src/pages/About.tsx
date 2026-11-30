@@ -12,23 +12,25 @@ export function About() {
         title="Sobre"
         description="Trajetória de Matheus Oliveira, Product Designer com mais de 7 anos de experiência em produtos digitais."
       />
+
       <section className="py-[var(--section-space)]" aria-labelledby="titulo-sobre">
         <Container>
           <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
-            <div>
+            <Reveal>
               <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
                 Sobre
               </p>
               <h1
                 id="titulo-sobre"
-                className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
+                className="max-w-[18ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
               >
-                Sobre
+                {PROFILE.aboutPage.title}
               </h1>
-            </div>
-            <div className="grid gap-8">
+            </Reveal>
+
+            <Reveal delay={0.1} className="grid max-w-[62ch] gap-8">
               <img
-                className="w-full max-w-[28rem] justify-self-end"
+                className="w-full max-w-[28rem]"
                 src="/assets/images/portrait/matheus-sobre.webp"
                 width={800}
                 height={800}
@@ -36,15 +38,12 @@ export function About() {
                 loading="lazy"
                 decoding="async"
               />
-              <div className="text-text-secondary grid max-w-[62ch] gap-6">
-                <p className="text-text-primary text-[clamp(1.25rem,2vw,1.875rem)] leading-[1.45] font-medium">
-                  {PROFILE.aboutPage.title}
-                </p>
+              <div className="text-text-secondary grid gap-6">
                 {PROFILE.aboutPage.intro.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -53,6 +52,9 @@ export function About() {
         <Container>
           <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
             <Reveal>
+              <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
+                Trajetória
+              </p>
               <h2
                 id="titulo-trajetoria"
                 className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
@@ -83,6 +85,9 @@ export function About() {
         <Container>
           <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
             <Reveal>
+              <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
+                Propósito
+              </p>
               <h2
                 id="titulo-proposito"
                 className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
