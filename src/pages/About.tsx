@@ -17,19 +17,26 @@ export function About() {
           <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
             <h1
               id="titulo-sobre"
-              className="max-w-[26ch] text-[clamp(2.375rem,6.5vw,5.875rem)] leading-[1.05] font-semibold"
+              className="max-w-[18ch] text-[clamp(2.375rem,6.5vw,5.875rem)] leading-[1.05] font-semibold"
             >
               {PROFILE.aboutPage.title}
             </h1>
-            <img
-              className="w-full max-w-[28rem]"
-              src="/assets/images/portrait/matheus-sobre.webp"
-              width={800}
-              height={800}
-              alt="Imagem de apresentação de Matheus Oliveira"
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="grid gap-8">
+              <img
+                className="w-full max-w-[28rem] justify-self-end"
+                src="/assets/images/portrait/matheus-sobre.webp"
+                width={800}
+                height={800}
+                alt="Imagem de apresentação de Matheus Oliveira"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="text-text-secondary grid max-w-[62ch] gap-6">
+                {PROFILE.aboutPage.intro.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </div>
           </div>
         </Container>
       </section>
@@ -38,9 +45,6 @@ export function About() {
         <Container>
           <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
             <Reveal>
-              <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
-                01 / Trajetória
-              </p>
               <h2
                 id="titulo-trajetoria"
                 className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
@@ -49,9 +53,6 @@ export function About() {
               </h2>
             </Reveal>
             <Reveal delay={0.1} className="text-text-secondary grid max-w-[62ch] gap-6">
-              {PROFILE.aboutPage.trajectory.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
               <ol className="border-border-subtle border-t">
                 {EXPERIENCES.map((item) => (
                   <li
@@ -74,9 +75,6 @@ export function About() {
         <Container>
           <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
             <Reveal>
-              <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
-                02 / Propósito
-              </p>
               <h2
                 id="titulo-proposito"
                 className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
