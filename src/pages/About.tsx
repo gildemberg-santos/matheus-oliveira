@@ -15,7 +15,7 @@ export function About() {
 
       <section className="py-[var(--section-space)]" aria-labelledby="titulo-sobre">
         <Container>
-          <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
+          <div className="grid gap-[var(--grid-gap)]">
             <Reveal>
               <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
                 Sobre
@@ -28,22 +28,24 @@ export function About() {
               </h1>
             </Reveal>
 
-            <Reveal delay={0.1} className="grid max-w-[62ch] gap-8">
-              <img
-                className="w-full max-w-[28rem]"
-                src="/assets/images/portrait/matheus-sobre.webp"
-                width={800}
-                height={800}
-                alt="Imagem de apresentação de Matheus Oliveira"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="text-text-secondary grid gap-6">
+            <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
+              <Reveal>
+                <img
+                  className="w-full max-w-[28rem]"
+                  src="/assets/images/portrait/matheus-sobre.webp"
+                  width={800}
+                  height={800}
+                  alt="Imagem de apresentação de Matheus Oliveira"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </Reveal>
+              <Reveal delay={0.1} className="text-text-secondary grid max-w-[62ch] gap-6">
                 {PROFILE.aboutPage.intro.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
         </Container>
       </section>
