@@ -33,8 +33,8 @@ export function About() {
                 <img
                   className="w-full max-w-[28rem]"
                   src="/assets/images/portrait/matheus-sobre.webp"
-                  width={800}
-                  height={800}
+                  width={568}
+                  height={713}
                   alt="Imagem de apresentação de Matheus Oliveira"
                   loading="lazy"
                   decoding="async"
