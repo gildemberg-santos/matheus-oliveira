@@ -10,15 +10,15 @@
 
 ## 1. Arquivos
 
-| PDF | Frame | Imagens incorporadas | Papel no site |
-|---|---:|---:|---|
-| `Portfólio · Desktop-1.pdf` | 1440 × 5936 | 3 | **Home/landing** — hero, "01 / SOBRE", "02 / PORTFÓLIO" com 5 cases, contato |
-| `Portfólio · Desktop.pdf` | 1440 × 3554 | 2 | **Página Sobre** — carreira, "+7 anos", timeline, propósito, contato |
-| `Página Fup.pdf` | 1440 × 5940 | 4 | Case **Sistema de Follow-up para além da janela de 24 horas** |
-| `Whats Suite.pdf` | 1440 × 7572 | 4 | Case **WhatsApp Suite — A nova era da Leadster** |
-| `Shopbot-1.pdf` | 1440 × 6942 | 2 | Case **Shopbot — Agente de IA para lojas virtuais** |
-| `Shopbot.pdf` | 1440 × 6469 | 1 | Case **Reduzindo o tempo de espera para entrega de valor** (onboarding) — não listado na home |
-| `Design system · Cores.pdf` | 1120 × 1900 | 0 | **Tokens de cor** — paleta primitiva, aplicação semântica, exemplos em contexto |
+| PDF                         |       Frame | Imagens incorporadas | Papel no site                                                                                 |
+| --------------------------- | ----------: | -------------------: | --------------------------------------------------------------------------------------------- |
+| `Portfólio · Desktop-1.pdf` | 1440 × 5936 |                    3 | **Home/landing** — hero, "01 / SOBRE", "02 / PORTFÓLIO" com 5 cases, contato                  |
+| `Portfólio · Desktop.pdf`   | 1440 × 3554 |                    2 | **Página Sobre** — carreira, "+7 anos", timeline, propósito, contato                          |
+| `Página Fup.pdf`            | 1440 × 5940 |                    4 | Case **Sistema de Follow-up para além da janela de 24 horas**                                 |
+| `Whats Suite.pdf`           | 1440 × 7572 |                    4 | Case **WhatsApp Suite — A nova era da Leadster**                                              |
+| `Shopbot-1.pdf`             | 1440 × 6942 |                    2 | Case **Shopbot — Agente de IA para lojas virtuais**                                           |
+| `Shopbot.pdf`               | 1440 × 6469 |                    1 | Case **Reduzindo o tempo de espera para entrega de valor** (onboarding) — não listado na home |
+| `Design system · Cores.pdf` | 1120 × 1900 |                    0 | **Tokens de cor** — paleta primitiva, aplicação semântica, exemplos em contexto               |
 
 Os PDFs **não contêm hyperlinks**. Todos os CTAs exigem URLs reais fornecidas pelo titular.
 
@@ -37,24 +37,24 @@ Os PDFs **não contêm hyperlinks**. Todos os CTAs exigem URLs reais fornecidas 
 
 ## 3. Tipografia observada (px no frame 1440)
 
-| Tamanho | Uso |
-|---:|---|
-| 94 | Título principal (hero) de home, Sobre e cases |
-| 88 | "Cases de trabalho" |
-| 78 | CTA das faixas laranja e do rodapé ("Vamos criar juntos?") |
-| 72 | Assinatura do rodapé ("Conecte-se.", "pelo LinkedIn") |
-| 68 | Manchetes das seções de case e números/emphases (ex.: "+7 anos") |
-| 56 | Título dos cards de projeto na home |
-| 32 | "Fale comigo pelo LinkedIn" no rodapé |
-| 30 | Parágrafo de destaque na home |
-| 21 | Corpo de texto |
-| 20 | Logo "Matheus Oliveira" no header |
-| 18 | Localização e disponibilidade no rodapé |
-| 17 | Navegação, tags de case, metadados "DURAÇÃO"/"METODOLOGIA" |
-| 16 | Links auxiliares ("Mais sobre mim ↗", "Conheça o...") |
-| 15 | "Voltar para página anterior" |
-| 14 | Copyright |
-| 13 | Rótulos de seção ("01 / PROBLEMA", "CONTATO") |
+| Tamanho | Uso                                                              |
+| ------: | ---------------------------------------------------------------- |
+|      94 | Título principal (hero) de home, Sobre e cases                   |
+|      88 | "Cases de trabalho"                                              |
+|      78 | CTA das faixas laranja e do rodapé ("Vamos criar juntos?")       |
+|      72 | Assinatura do rodapé ("Conecte-se.", "pelo LinkedIn")            |
+|      68 | Manchetes das seções de case e números/emphases (ex.: "+7 anos") |
+|      56 | Título dos cards de projeto na home                              |
+|      32 | "Fale comigo pelo LinkedIn" no rodapé                            |
+|      30 | Parágrafo de destaque na home                                    |
+|      21 | Corpo de texto                                                   |
+|      20 | Logo "Matheus Oliveira" no header                                |
+|      18 | Localização e disponibilidade no rodapé                          |
+|      17 | Navegação, tags de case, metadados "DURAÇÃO"/"METODOLOGIA"       |
+|      16 | Links auxiliares ("Mais sobre mim ↗", "Conheça o...")            |
+|      15 | "Voltar para página anterior"                                    |
+|      14 | Copyright                                                        |
+|      13 | Rótulos de seção ("01 / PROBLEMA", "CONTATO")                    |
 
 O nome da fonte original **não é recuperável**: o Figma exportou o texto como contornos. Decisão pendente: usar **Inter self-hosted** (sugestão) ou outra fonte informada pelo titular.
 
@@ -64,8 +64,8 @@ O nome da fonte original **não é recuperável**: o Figma exportou o texto como
 
 ### Paleta primitiva
 
-| Token | Hex |
-|---|---|
+| Token         | Hex       |
+| ------------- | --------- |
 | `neutral/000` | `#FFFFFF` |
 | `neutral/050` | `#FCFCFC` |
 | `neutral/200` | `#E6E6E6` |
@@ -73,24 +73,24 @@ O nome da fonte original **não é recuperável**: o Figma exportou o texto como
 | `neutral/500` | `#767676` |
 | `neutral/700` | `#414141` |
 | `neutral/950` | `#000000` |
-| `orange/500` | `#FE3702` |
-| `orange/600` | `#D83C12` |
+| `orange/500`  | `#FE3702` |
+| `orange/600`  | `#D83C12` |
 
 ### Aplicação semântica
 
-| Token | Referência | Uso |
-|---|---|---|
-| `background/page` | `neutral/050` | Fundo principal |
-| `background/inverse` | `neutral/950` | Seções escuras |
-| `surface/default` | `neutral/000` | Superfícies claras |
-| `text/primary` | `neutral/950` | Títulos e texto principal |
-| `text/secondary` | `neutral/700` | Descrições |
-| `text/muted` | `neutral/500` | Informações auxiliares |
-| `text/inverse` | `neutral/000` | Texto em fundo escuro |
+| Token                    | Referência    | Uso                        |
+| ------------------------ | ------------- | -------------------------- |
+| `background/page`        | `neutral/050` | Fundo principal            |
+| `background/inverse`     | `neutral/950` | Seções escuras             |
+| `surface/default`        | `neutral/000` | Superfícies claras         |
+| `text/primary`           | `neutral/950` | Títulos e texto principal  |
+| `text/secondary`         | `neutral/700` | Descrições                 |
+| `text/muted`             | `neutral/500` | Informações auxiliares     |
+| `text/inverse`           | `neutral/000` | Texto em fundo escuro      |
 | `text/on-dark-secondary` | `neutral/400` | Texto secundário no rodapé |
-| `border/subtle` | `neutral/200` | Divisores e contornos |
-| `action/primary` | `orange/500` | Chamada de contato |
-| `action/hover` | `orange/600` | Estado de destaque |
+| `border/subtle`          | `neutral/200` | Divisores e contornos      |
+| `action/primary`         | `orange/500`  | Chamada de contato         |
+| `action/hover`           | `orange/600`  | Estado de destaque         |
 
 Estrutura declarada no próprio PDF: **Primitivas → Cores semânticas → Elementos do portfólio**. Nenhuma cor fora desses tokens deve aparecer no CSS.
 
@@ -109,21 +109,21 @@ Estrutura declarada no próprio PDF: **Primitivas → Cores semânticas → Elem
 
 Linhas do hero aplicadas em `index.html`:
 
-| Linha | Texto | Cor |
-|---|---|---|
-| 1 | `Olá, sou Matheus Oliveira —` | `text/muted` (`neutral/500`) |
-| 2 | `Product Designer` + ` para pessoas,` | `text/primary` (`neutral/950`) + `text/muted` |
-| 3 | `produtos e novas possibilidades.` | `text/muted` (`neutral/500`) |
+| Linha | Texto                                 | Cor                                           |
+| ----- | ------------------------------------- | --------------------------------------------- |
+| 1     | `Olá, sou Matheus Oliveira —`         | `text/muted` (`neutral/500`)                  |
+| 2     | `Product Designer` + ` para pessoas,` | `text/primary` (`neutral/950`) + `text/muted` |
+| 3     | `produtos e novas possibilidades.`    | `text/muted` (`neutral/500`)                  |
 
 ### Cards da home
 
-| # | Categoria | Título | Descrição |
-|---:|---|---|---|
-| 01 | PRODUCT DESIGN | Sistema de Follow-up para além da janela de 24 horas | Sequência de mensagens para reengajar leads durante o atendimento |
-| 02 | PRODUCT DESIGN | WhatsApp Suite - A nova era da Leadster | Agentes de IA que atuam dentro do seu número e plataforma de atendimento humano |
-| 03 | UX/UI DESIGN | Tudo em um único lugar - Unificando produtos | Navegação entre produtos facilitadas e partindo do mesmo ponto |
-| 04 | UX/UI DESIGN - ESTRATÉGIA | ShopBot - Agentes de IA para lojas virtuais | Inteligencia Artificial respondendo e recomendando produtos |
-| 05 | DESIGN & INOVAÇÃO | Democratizando o acesso a seguro veicular | Acione o socorro veicular direto do seu automóvel |
+|   # | Categoria                 | Título                                               | Descrição                                                                       |
+| --: | ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------- |
+|  01 | PRODUCT DESIGN            | Sistema de Follow-up para além da janela de 24 horas | Sequência de mensagens para reengajar leads durante o atendimento               |
+|  02 | PRODUCT DESIGN            | WhatsApp Suite - A nova era da Leadster              | Agentes de IA que atuam dentro do seu número e plataforma de atendimento humano |
+|  03 | UX/UI DESIGN              | Tudo em um único lugar - Unificando produtos         | Navegação entre produtos facilitadas e partindo do mesmo ponto                  |
+|  04 | UX/UI DESIGN - ESTRATÉGIA | ShopBot - Agentes de IA para lojas virtuais          | Inteligencia Artificial respondendo e recomendando produtos                     |
+|  05 | DESIGN & INOVAÇÃO         | Democratizando o acesso a seguro veicular            | Acione o socorro veicular direto do seu automóvel                               |
 
 ### Sobre (`Desktop`)
 
@@ -131,13 +131,13 @@ Linhas do hero aplicadas em `index.html`:
 - Três parágrafos de carreira (21), bloco "+7 anos adquirindo experiência com Design" (68).
 - Timeline (20):
 
-| Período | Empresa | Cargo |
-|---|---|---|
-| 2023 – 2026 | Leadster | Product Designer Pleno |
-| 2021 – 2023 | Leadster | UX/UI Designer |
-| 2021 – 2021 | Ziko | UX/UI Designer |
-| 2019 – 2021 | Retina Web | Designer Gráfico |
-| 2019 – 2019 | Ober | Estagiário |
+| Período     | Empresa    | Cargo                  |
+| ----------- | ---------- | ---------------------- |
+| 2023 – 2026 | Leadster   | Product Designer Pleno |
+| 2021 – 2023 | Leadster   | UX/UI Designer         |
+| 2021 – 2021 | Ziko       | UX/UI Designer         |
+| 2019 – 2021 | Retina Web | Designer Gráfico       |
+| 2019 – 2019 | Ober       | Estagiário             |
 
 - Links "Meu currículo" e "Meu LinkedIn" (16).
 - "O meu propósito" (68) com dois parágrafos (21) e rodapé padrão.
@@ -154,12 +154,12 @@ Linhas do hero aplicadas em `index.html`:
 
 Resumo dos números publicados nos cases:
 
-| Case | Duração | Resultados em destaque |
-|---|---|---|
-| Follow-up | 2 sprints | 100% de ativação em 60 clientes; retorno de 8% (antes 5%) em 20 contas |
-| WhatsApp Suite | 8 meses | 60 clientes em menos de um ano; +20% MRR; >1.000.000 mensagens; CSAT ~100%; >R$300.000 em vendas; >200.000 templates aprovados |
-| Shopbot | 8 meses | +R$30 mil MRR em 6 meses; menor churn; média 23× ROI; 90% das perguntas respondidas pela IA; 30% de conversão em vendas |
-| Onboarding (case extra) | 1 mês | Configuração de 2 h para 20 min; reuniões de 2 para 1; 10 dias a menos para lançar o agente |
+| Case                    | Duração   | Resultados em destaque                                                                                                         |
+| ----------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Follow-up               | 2 sprints | 100% de ativação em 60 clientes; retorno de 8% (antes 5%) em 20 contas                                                         |
+| WhatsApp Suite          | 8 meses   | 60 clientes em menos de um ano; +20% MRR; >1.000.000 mensagens; CSAT ~100%; >R$300.000 em vendas; >200.000 templates aprovados |
+| Shopbot                 | 8 meses   | +R$30 mil MRR em 6 meses; menor churn; média 23× ROI; 90% das perguntas respondidas pela IA; 30% de conversão em vendas        |
+| Onboarding (case extra) | 1 mês     | Configuração de 2 h para 20 min; reuniões de 2 para 1; 10 dias a menos para lançar o agente                                    |
 
 ---
 
@@ -174,22 +174,22 @@ Resumo dos números publicados nos cases:
 
 ## 7. Decisões e pendências
 
-| Item | Situação |
-|---|---|
-| Nome de exibição | **Definido:** Matheus Oliveira em todo o site |
-| Mapa de páginas | **Definido:** `Desktop-1` = home; `Desktop` = Sobre |
-| Cases sem PDF | **Parcial:** card 03 aguarda conteúdo completo; card 05 segue sem página própria, mas "Ver projeto" aponta para o artigo externo confirmado |
-| Case de onboarding | **Pendente:** incluir como página própria ou manter fora |
-| URLs de CTAs e links | Links internos, "Ver projeto", LinkedIn e artigo externo do card 05 resolvidos; pendentes currículo, demo do ShopBot e link externo do WhatsApp Suite |
-| Fonte tipográfica | **Pendente:** pilha do sistema como provisória; sugestão Inter self-hosted |
-| Domínio, `canonical`, `og:image`, `sitemap.xml` | **Pendente:** necessário para URL absoluta; favicon e `og:title`/`og:description`/`og:type`/`og:locale` já presentes |
-| Uso das imagens dos PDFs | Extraídas e convertidas para WebP em `assets/images/`; descrições de `alt` aguardam revisão do titular |
+| Item                                            | Situação                                                                                                                                              |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nome de exibição                                | **Definido:** Matheus Oliveira em todo o site                                                                                                         |
+| Mapa de páginas                                 | **Definido:** `Desktop-1` = home; `Desktop` = Sobre                                                                                                   |
+| Cases sem PDF                                   | **Parcial:** card 03 aguarda conteúdo completo; card 05 segue sem página própria, mas "Ver projeto" aponta para o artigo externo confirmado           |
+| Case de onboarding                              | **Pendente:** incluir como página própria ou manter fora                                                                                              |
+| URLs de CTAs e links                            | Links internos, "Ver projeto", LinkedIn e artigo externo do card 05 resolvidos; pendentes currículo, demo do ShopBot e link externo do WhatsApp Suite |
+| Fonte tipográfica                               | **Pendente:** pilha do sistema como provisória; sugestão Inter self-hosted                                                                            |
+| Domínio, `canonical`, `og:image`, `sitemap.xml` | **Pendente:** necessário para URL absoluta; favicon e `og:title`/`og:description`/`og:type`/`og:locale` já presentes                                  |
+| Uso das imagens dos PDFs                        | Extraídas e convertidas para WebP em `assets/images/`; descrições de `alt` aguardam revisão do titular                                                |
 
 ### URLs confirmadas pelo titular
 
-| Destino | URL | Registro |
-|---|---|---|
-| LinkedIn | `https://www.linkedin.com/in/matheus-oliveira-b61917142/` | Informada pelo titular em 25/11/2026; usada no rodapé das 5 páginas e em "Meu LinkedIn" na página Sobre |
+| Destino                                                                   | URL                                                                                                                         | Registro                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| LinkedIn                                                                  | `https://www.linkedin.com/in/matheus-oliveira-b61917142/`                                                                   | Informada pelo titular em 25/11/2026; usada no rodapé das 5 páginas e em "Meu LinkedIn" na página Sobre                                                                                                                  |
 | Artigo "Democratizando e agilizando a assistência veicular com a VW Play" | `https://medium.com/@matheuuusalmeida98/democratizando-e-agilizando-a-assist%C3%AAncia-veicular-com-a-vw-play-27e5518b2b72` | Informado pelo titular em 28/11/2026; usado no "Ver projeto ↗" do card 05 da home com `target="_blank"` e `rel="noopener noreferrer"`. Conteúdo conferido via webfetch; `curl` recebeu 403 do Medium por bloqueio a bots |
 
 ---

@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-neutral-000: #ffffff;
+  --color-neutral-050: #fcfcfc;
+  --color-neutral-200: #e6e6e6;
+  --color-neutral-400: #b8b8b8;
+  --color-neutral-500: #767676;
+  --color-neutral-700: #414141;
+  --color-neutral-950: #000000;
+  --color-orange-500: #fe3702;
+  --color-orange-600: #d83c12;
+
+  --color-bg-page: var(--color-neutral-050);
+  --color-bg-inverse: var(--color-neutral-950);
+  --color-surface: var(--color-neutral-000);
+  --color-text-primary: var(--color-neutral-950);
+  --color-text-secondary: var(--color-neutral-700);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-inverse: var(--color-neutral-000);
+  --color-text-on-dark-secondary: var(--color-neutral-400);
+  --color-border-subtle: var(--color-neutral-200);
+  --color-action: var(--color-orange-500);
+  --color-action-hover: var(--color-orange-600);
+  --color-focus: var(--color-orange-500);
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+}
+
+:root {
+  color-scheme: light;
+  --page-gutter: clamp(1.25rem, 3.33vw, 3rem);
+  --section-space: clamp(4rem, 8vw, 8rem);
+  --band-space: clamp(4rem, 11vw, 10.75rem);
+  --content-max: 84rem;
+  --grid-gap: clamp(1.5rem, 5vw, 6rem);
+  --target-min: 2.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+#root {
+  min-height: 100vh;
+}
+::selection {
+  background: var(--color-action);
+  color: var(--color-text-inverse);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+.bg-bg-inverse :focus-visible,
+.bg-action :focus-visible,
+.project-card :focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes project-card-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}

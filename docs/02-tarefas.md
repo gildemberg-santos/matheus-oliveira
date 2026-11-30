@@ -9,16 +9,16 @@ Status: `[ ]` a fazer · `[~]` em andamento · `[x]` concluído · `[-]` bloquea
 
 ## BLOQUEIOS (informações a obter)
 
-| ID | Pendência | Impacto | Situação |
-|---|---|---|---|
-| B1 | Nome de exibição | Home, Sobre, cases e rodapé | **Resolvido:** Matheus Oliveira |
-| B2 | Conteúdo completo dos cases "Unificando produtos" e "Seguro veicular" | Páginas próprias dos cards 03 e 05 | Parcial — título, categoria e descrição dos cards foram fornecidos e já aparecem na home; faltam o conteúdo completo e a decisão de publicar as páginas. Card 05 já aponta para artigo externo confirmado |
-| B3 | URLs reais: LinkedIn, currículo, demo do ShopBot e link externo do WhatsApp Suite | CTAs externos e links auxiliares | Parcial — LinkedIn e artigo externo do card 05 resolvidos e registrados em `docs/00-inventario-pdfs.md`; faltam currículo, demo do ShopBot e link externo do WhatsApp Suite |
-| B4 | Fonte tipográfica | `css/tokens.css`, `assets/fonts/` | Aberto — pilha do sistema usada como provisória |
-| B5 | Domínio definitivo | `canonical`, Open Graph, `sitemap.xml`, `robots.txt` | Aberto |
-| B6 | Incluir ou não o case de onboarding (`Shopbot.pdf`) | Página extra | Aberto |
-| B7 | Uso das imagens extraídas dos PDFs | Páginas de case | **Resolvido imagens extraídas e convertidas para WebP** |
-| B8 | Revisão das descrições de `alt` pelo titular | Acessibilidade das imagens | Aberto — capturas de case usadas como decorativas (`alt=""`); retrato tem descrição genérica |
+| ID  | Pendência                                                                         | Impacto                                              | Situação                                                                                                                                                                                                  |
+| --- | --------------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B1  | Nome de exibição                                                                  | Home, Sobre, cases e rodapé                          | **Resolvido:** Matheus Oliveira                                                                                                                                                                           |
+| B2  | Conteúdo completo dos cases "Unificando produtos" e "Seguro veicular"             | Páginas próprias dos cards 03 e 05                   | Parcial — título, categoria e descrição dos cards foram fornecidos e já aparecem na home; faltam o conteúdo completo e a decisão de publicar as páginas. Card 05 já aponta para artigo externo confirmado |
+| B3  | URLs reais: LinkedIn, currículo, demo do ShopBot e link externo do WhatsApp Suite | CTAs externos e links auxiliares                     | Parcial — LinkedIn e artigo externo do card 05 resolvidos e registrados em `docs/00-inventario-pdfs.md`; faltam currículo, demo do ShopBot e link externo do WhatsApp Suite                               |
+| B4  | Fonte tipográfica                                                                 | `css/tokens.css`, `assets/fonts/`                    | Aberto — pilha do sistema usada como provisória                                                                                                                                                           |
+| B5  | Domínio definitivo                                                                | `canonical`, Open Graph, `sitemap.xml`, `robots.txt` | Aberto                                                                                                                                                                                                    |
+| B6  | Incluir ou não o case de onboarding (`Shopbot.pdf`)                               | Página extra                                         | Aberto                                                                                                                                                                                                    |
+| B7  | Uso das imagens extraídas dos PDFs                                                | Páginas de case                                      | **Resolvido imagens extraídas e convertidas para WebP**                                                                                                                                                   |
+| B8  | Revisão das descrições de `alt` pelo titular                                      | Acessibilidade das imagens                           | Aberto — capturas de case usadas como decorativas (`alt=""`); retrato tem descrição genérica                                                                                                              |
 
 ---
 
@@ -70,6 +70,19 @@ Status: `[ ]` a fazer · `[~]` em andamento · `[x]` concluído · `[-]` bloquea
 - [-] **T27** `sitemap.xml` e `robots.txt` com o domínio definitivo. **Depende:** B5.
 - [~] **T28** Auditoria de acessibilidade, performance e links: checklists estruturais, visuais e de teclado executados; LinkedIn verificado; contraste por ferramenta, validação visual com o titular e demais links externos dependem de B3/B8.
 - [x] **T29** Revisão final: `git diff --check` limpo, diff revisado e documentação atualizada. Checklist de `AGENTS.md` §11 registrado abaixo.
+
+## Migração React (29/11/2026, decisão 1A/2B/3A/4B)
+
+- [x] **R01** Aprovação do titular registrada: React SPA, preservar vanilla em `legacy/`, escopo inicial com páginas reais, Zustand.
+- [x] **R02** Governança atualizada: `AGENTS.md` v2.0 e `README.md` com stack/comandos/estrutura.
+- [x] **R03** Vanilla movido para `legacy/`; assets copiados para `public/assets/`.
+- [x] **R04** Base Vite + React 19 + TS strict + Tailwind + ESLint + Prettier + Husky + aliases criada.
+- [x] **R05** Dados reais centralizados em `src/data/*` com tipos em `src/types/*`; sem conteúdo inventado.
+- [x] **R06** Rotas e páginas: Home, Sobre, Projetos, 3 cases, Experiência, Blog placeholder, Contato honesto, 404.
+- [x] **R07** Layout/UI: Navbar drawer acessível (Escape, overlay, fechamento por navegação, foco), Footer, Section/Container/Button/Badge/SEO/Reveal/ProjectCard/CaseBanner.
+- [x] **R08** `Makefile` criado; `npm test`/`make test` passou (lint + typecheck + build).
+- [ ] **R09** Verificação visual/manual em 375/768/1280, teclado e console no navegador — pendente.
+- [ ] **R10** Remover `legacy/` após migração consolidada e validação visual — decisão futura.
 
 ---
 

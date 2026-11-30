@@ -1,63 +1,89 @@
 # Matheus Oliveira — Portfólio
 
-Portfólio pessoal de Matheus Oliveira: site estático em HTML, CSS e JavaScript vanilla, sem framework e sem build obrigatório.
+Portfólio pessoal de Matheus Oliveira, reconstruído como SPA em React.
 
-**Status em 28/11/2026:** fundação, home, página Sobre e 3 cases implementados e verificados em 375/768/1280 px, com favicon e Open Graph básico. Correções de coerência com o Figma aplicadas em 28/11/2026 (ver `docs/03-verificacao-figma.md`). A home exibe 5 projetos; os cards 03 e 05 aguardam conteúdo completo para ganhar página própria. Faltam URLs externas, fonte definitiva e domínio.
+**Status em 29/11/2026:** migração aprovada pelo titular (1A, 2B, 3A, 4B). O site vanilla anterior foi movido para `legacy/` como referência durante a migração. A nova base React/Vite/TypeScript/Tailwind está sendo montada com o conteúdo real já existente (Home, Sobre e 3 cases publicados).
 
-## Executar localmente
+## Stack
+
+- React 19 + TypeScript (strict)
+- Vite
+- React Router
+- Tailwind CSS
+- Framer Motion
+- React Icons
+- React Hook Form (preparado para formulários)
+- Zustand (estado global/UI)
+- Axios (preparado para serviços)
+- ESLint + Prettier + Husky + lint-staged
+
+## Comandos
 
 ```bash
-python3 -m http.server 8000
+make install
+make dev
+make lint
+make typecheck
+make build
+make test
 ```
 
-Acesse `http://localhost:8000/`. Não há dependências de instalação na V1.
+Equivalentes npm também disponíveis (`npm run dev`, `npm test`, etc.). `make test`/`npm test` executam lint, typecheck e build.
 
-## Páginas implementadas
+`npm test` executa lint, typecheck e build.
 
-| URL | Conteúdo |
-|---|---|
-| `/` | Hero, resumo Sobre, 5 projetos no portfólio, CTA e rodapé |
-| `/sobre/` | Trajetória, "+7 anos", timeline 2019–2026 e propósito |
-| `/projetos/follow-up-24h/` | Case Follow-up |
-| `/projetos/whatsapp-suite/` | Case WhatsApp Suite |
-| `/projetos/shopbot/` | Case Shopbot |
+## Rotas implementadas
 
-Nos cards do portfólio, "Ver projeto ↗" fica alinhado à direita, logo abaixo da descrição, com borda branca em formato de pílula e 8 px entre o texto e a seta; o aviso do card 03 segue o mesmo alinhamento, mas sem borda por não ser link. O card 05 abre o artigo externo em nova aba. O rótulo de cada seção fica a 24 px do título em todas as páginas, e o espaço abaixo de "Cases de trabalho" foi reduzido em 16 px. Nas páginas de case, as tags (UX Design, UI Design, Produto etc.) são pílulas com borda preta. O case de Follow-up traz o título completo “Resgatar leads que não retornaram o contato”. Nas páginas de Follow-up e WhatsApp Suite, “Conheça o WhatsApp Suite” é o `<h2>` da faixa laranja, com “Conheça o WhatsApp” à direita na mesma linha no desktop. No Follow-up, o texto é um botão-pílula preto com seta que leva à página do Suite; no Suite segue sem link até a URL externa ser confirmada (B3). Nos cabeçalhos dos 3 cases, o link “Voltar” fica a 16 px do header e a 12–24 px do título, conforme a largura; o título segue próximo do subtítulo e as tags um pouco abaixo dele. O `<h1>` dos cases usa `text/muted` (`#767676`, o `neutral/500` do design system); os `<h2>` das seções seguem em `text/primary`. Os metadados "Duração" e "Metodologia" e o link final "VOLTAR ↑" aparecem em pílulas com borda preta e cantos arredondados, no mesmo padrão das tags. Todos os títulos das páginas usam peso médio (600); apenas o logo e o link grande das faixas CTA seguem em negrito (700). A faixa laranja com "Vamos criar juntos?" fica dentro do rodapé, com a mesma largura de `.site-footer__inner` (limitada a `--content-max`) e 32 px de margem superior, com texto preto; no rodapé, "Conecte-se. pelo" é branco e "LinkedIn ↗" é um link laranja. A coluna da direita segue a ordem CONTATO, "Fale comigo pelo LinkedIn" (texto simples) e os dados de localização. As capturas do topo dos cases formam um banner em colagem: uma imagem maior à esquerda e as demais ao redor, com borda e cantos arredondados; no celular elas se empilham em duas colunas. Com JavaScript, as posições alternam a cada 6 segundos para que todas as imagens passem pelo destaque, e clicar em uma foto a coloca em destaque imediatamente; com JS desligado ou `prefers-reduced-motion`, a ordem inicial do HTML permanece (o clique continua funcionando quando só o movimento automático está desligado).
-
-## Documentação
-
-| Arquivo | Conteúdo |
-|---|---|
-| `AGENTS.md` | Regras para agentes e pessoas que trabalham no repositório |
-| `docs/00-inventario-pdfs.md` | Inventário dos 7 PDFs, tokens de cor, tipografia, grid e divergências |
-| `docs/01-plano-implementacao.md` | Mapa de páginas, estrutura de arquivos, fases e critérios de pronto |
-| `docs/02-tarefas.md` | Backlog com IDs, dependências, bloqueios, status e verificação executada |
-| `docs/03-verificacao-figma.md` | Auditoria de coerência com o Figma: tokens, imagens e páginas |
-| `docs/fontes/textos-pdfs.md` | Texto bruto extraído dos PDFs (referência, não publicar como está) |
+| Rota                       | Conteúdo                                                            |
+| -------------------------- | ------------------------------------------------------------------- |
+| `/`                        | Home com hero, sobre, portfólio e rodapé                            |
+| `/sobre`                   | Trajetória, timeline e propósito                                    |
+| `/projetos`                | Lista de projetos/cases                                             |
+| `/projetos/follow-up-24h`  | Case Follow-up                                                      |
+| `/projetos/whatsapp-suite` | Case WhatsApp Suite                                                 |
+| `/projetos/shopbot`        | Case Shopbot                                                        |
+| `/experiencia`             | Timeline profissional                                               |
+| `/blog`                    | Placeholder honesto (sem conteúdo inventado)                        |
+| `/contato`                 | Contato via LinkedIn + formulário com validação, sem envio simulado |
+| `*` / `/404`               | Página não encontrada                                               |
 
 ## Estrutura
 
 ```text
-index.html                 home
-sobre/index.html           página Sobre
-projetos/<slug>/index.html páginas de case
-css/                       tokens.css, base.css, layout.css, components.css
-js/                        main.js e módulo de navegação
-assets/images/             WebP extraídas dos PDFs de referência
-assets/favicon.svg         favicon próprio com as iniciais MO
-docs/                      inventário, plano, tarefas, verificação do Figma e fontes
-system deginer/            PDFs de origem, somente leitura
+src/
+  assets/
+  components/
+    ui/
+    layout/
+    sections/
+    shared/
+  pages/
+  hooks/
+  services/
+  context/
+  routes/
+  constants/
+  data/
+  types/
+  utils/
+  styles/
+public/assets/      # imagens e favicon usados pela aplicação
+legacy/             # site vanilla anterior (referência temporária)
+docs/               # inventário, plano, tarefas e fontes
+system deginer/     # PDFs de origem, somente leitura
 ```
 
-## Pendências
+## Conteúdo e pendências
 
-- **B2:** cards 03 ("Tudo em um único lugar — Unificando produtos") e 05 ("Democratizando o acesso a seguro veicular") já aparecem na home com título/categoria/descrição fornecidos pelo titular. Ainda falta o conteúdo completo para criar as páginas próprias em `projetos/unificando-produtos/` e `projetos/seguro-veicular/`. O card 05 já leva ao artigo externo confirmado; o card 03 exibe "Página do projeto em preparação" em vez de link falso.
-- **B3:** LinkedIn resolvido (`https://www.linkedin.com/in/matheus-oliveira-b61917142/`) e artigo externo do card 05 resolvido. Faltam currículo, demo do ShopBot e link externo do WhatsApp Suite; esses trechos aparecem como texto com aviso visível, nunca como link falso.
-- **B4:** fonte tipográfica definitiva. Hoje a pilha do sistema é usada como provisória.
-- **B5:** domínio para `canonical`, `og:image`, `sitemap.xml` e `robots.txt`. `og:title`, `og:description`, `og:type` e `og:locale` já estão presentes sem URL inventada.
-- **B6:** decidir se o case extra de onboarding (`Shopbot.pdf`) entra no site.
-- **B8:** revisar as descrições de `alt` das imagens com o titular; as capturas de case estão marcadas como decorativas (`alt=""`) e o retrato usa descrição genérica.
+- Nome publicado: **Matheus Oliveira**.
+- Conteúdo biográfico/numérico vem dos PDFs e confirmações do titular; não inventar dados.
+- Pendências herdadas: B2 (conteúdo completo cards 03/05), B3 (currículo, demo ShopBot, link externo WhatsApp Suite), B4 (fonte definitiva), B5 (domínio/canonical/sitemap absoluto), B6 (case onboarding), B8 (revisão de `alt`).
+- LinkedIn e artigo Medium do card 05 já estão confirmados e publicados.
 
-IDs e dependências completos em `docs/02-tarefas.md`. A auditoria com o Figma, o falso positivo corrigido em `shopbot-02.webp` e as correções aplicadas em 28/11/2026 estão em `docs/03-verificacao-figma.md`.
+## Documentação
 
-> Os PDFs em `system deginer/` são material de origem somente leitura. O nome publicado é **Matheus Oliveira**; os trechos "Matheus Almeida" dos PDFs foram corrigidos na transcrição.
+- `AGENTS.md` — regras de trabalho e governança do repositório.
+- `docs/00-inventario-pdfs.md` — inventário visual/conteúdo dos PDFs.
+- `docs/01-plano-implementacao.md` — plano e mapa.
+- `docs/02-tarefas.md` — backlog e verificações.
+- `docs/03-verificacao-figma.md` — auditoria de coerência visual.

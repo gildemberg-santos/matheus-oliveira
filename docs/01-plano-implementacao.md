@@ -20,16 +20,16 @@
 
 ## 2. Mapa de páginas
 
-| URL | Conteúdo | Origem |
-|---|---|---|
-| `/` | Home: hero, resumo Sobre, 5 cards, CTA, rodapé | `Portfólio · Desktop-1.pdf` |
-| `/sobre/` | Carreira, "+7 anos", timeline, propósito | `Portfólio · Desktop.pdf` |
-| `/projetos/follow-up-24h/` | Case Follow-up | `Página Fup.pdf` |
-| `/projetos/whatsapp-suite/` | Case WhatsApp Suite | `Whats Suite.pdf` |
-| `/projetos/shopbot/` | Case Shopbot | `Shopbot-1.pdf` |
-| `/projetos/onboarding-ia/` | Case de onboarding (se aprovado) | `Shopbot.pdf` |
-| `/projetos/unificando-produtos/` | Card 03 da home | **sem PDF — aguardando conteúdo completo** |
-| `/projetos/seguro-veicular/` | Card 05 da home | **sem PDF — aguardando conteúdo completo** |
+| URL                              | Conteúdo                                       | Origem                                     |
+| -------------------------------- | ---------------------------------------------- | ------------------------------------------ |
+| `/`                              | Home: hero, resumo Sobre, 5 cards, CTA, rodapé | `Portfólio · Desktop-1.pdf`                |
+| `/sobre/`                        | Carreira, "+7 anos", timeline, propósito       | `Portfólio · Desktop.pdf`                  |
+| `/projetos/follow-up-24h/`       | Case Follow-up                                 | `Página Fup.pdf`                           |
+| `/projetos/whatsapp-suite/`      | Case WhatsApp Suite                            | `Whats Suite.pdf`                          |
+| `/projetos/shopbot/`             | Case Shopbot                                   | `Shopbot-1.pdf`                            |
+| `/projetos/onboarding-ia/`       | Case de onboarding (se aprovado)               | `Shopbot.pdf`                              |
+| `/projetos/unificando-produtos/` | Card 03 da home                                | **sem PDF — aguardando conteúdo completo** |
+| `/projetos/seguro-veicular/`     | Card 05 da home                                | **sem PDF — aguardando conteúdo completo** |
 
 Páginas ausentes não são publicadas com texto inventado. Os cards 03 e 05 já aparecem na home com título, categoria e descrição fornecidos pelo titular; o card 03 segue sem link, enquanto o card 05 aponta para o artigo externo confirmado pelo titular, sem página própria no site.
 
@@ -98,6 +98,7 @@ matheus-oliveira/
 ## 5. Fases
 
 ### Fase 0 — Preparação das fontes
+
 - Extrair textos dos 7 PDFs para `docs/fontes/textos-pdfs.md` (já feito).
 - Extrair imagens incorporadas e convertê-las para WebP com nomes por case.
 - Definir a fonte tipográfica e hospedá-la em `assets/fonts/`.
@@ -106,6 +107,7 @@ matheus-oliveira/
 **Pronto quando:** todos os textos e imagens necessários estão no repositório; nenhuma pendência bloqueia a Fase 2.
 
 ### Fase 1 — Fundação
+
 - `.gitignore`, `css/tokens.css`, `css/base.css`, `css/layout.css`, `css/components.css`.
 - Header e rodapé estáticos (markup repetido), `js/main.js` e `js/modules/nav.js`.
 - Atualizar `README.md` e `AGENTS.md` com a estrutura real.
@@ -113,6 +115,7 @@ matheus-oliveira/
 **Pronto quando:** uma página de teste abre via `python3 -m http.server 8000` com cores/tipografia do design system, menu funcional em 375 px e sem erro no console.
 
 ### Fase 2 — Home
+
 - Hero, resumo Sobre, lista de cards, faixa CTA e rodapé.
 - Corrigir nome e typos na transcrição.
 - Cards sem conteúdo aprovado ficam de fora até decisão.
@@ -120,11 +123,13 @@ matheus-oliveira/
 **Pronto quando:** home completa em 375/768/1280 px, sem rolagem horizontal, navegação por teclado e foco visível; checklist de `AGENTS.md` §11 executado.
 
 ### Fase 3 — Sobre
+
 - Hero, parágrafos de carreira, bloco "+7 anos", timeline, botões de currículo/LinkedIn e "O meu propósito".
 
 **Pronto quando:** conteúdo revisado quanto ao nome e à ortografia; links reais ou claramente pendentes (nunca `href="#"` fingindo funcionar); validação visual feita.
 
 ### Fase 4 — Cases
+
 - Template único de case com as cinco seções.
 - Páginas: Follow-up, WhatsApp Suite, Shopbot e, se aprovado, onboarding.
 - Imagens extraídas dos PDFs posicionadas conforme os bboxes.
@@ -132,6 +137,7 @@ matheus-oliveira/
 **Pronto quando:** todos os cases abrem, mantêm a sequência `01`–`05`, metadados "DURAÇÃO"/"METODOLOGIA" e números de resultado em destaque; imagens com `alt` real e `loading="lazy"`.
 
 ### Fase 5 — Acabamento
+
 - `title`, descrição, `og:*` e favicon por página; `sitemap.xml`/`robots.txt` após domínio definido.
 - Auditoria de acessibilidade, performance e links.
 - Revisão final do diff e atualização da documentação.

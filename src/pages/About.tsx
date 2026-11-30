@@ -1,0 +1,97 @@
+import { SEO } from '@/components/shared/SEO'
+import { Reveal } from '@/components/shared/Reveal'
+import { SocialLinks } from '@/components/shared/SocialLinks'
+import { Container } from '@/components/ui/Container'
+import { PROFILE } from '@/data/profile'
+import { EXPERIENCES } from '@/data/experiences'
+
+export function About() {
+  return (
+    <>
+      <SEO
+        title="Sobre"
+        description="Trajetória de Matheus Oliveira, Product Designer com mais de 7 anos de experiência em produtos digitais."
+      />
+      <section className="py-[var(--section-space)]" aria-labelledby="titulo-sobre">
+        <Container>
+          <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
+            <h1
+              id="titulo-sobre"
+              className="max-w-[26ch] text-[clamp(2.375rem,6.5vw,5.875rem)] leading-[1.05] font-semibold"
+            >
+              {PROFILE.aboutPage.title}
+            </h1>
+            <img
+              className="w-full max-w-[28rem]"
+              src="/assets/images/portrait/matheus-sobre.webp"
+              width={800}
+              height={800}
+              alt="Imagem de apresentação de Matheus Oliveira"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-[var(--section-space)]" aria-labelledby="titulo-trajetoria">
+        <Container>
+          <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
+            <Reveal>
+              <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
+                01 / Trajetória
+              </p>
+              <h2
+                id="titulo-trajetoria"
+                className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
+              >
+                +7 anos adquirindo experiência com Design
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1} className="text-text-secondary grid max-w-[62ch] gap-6">
+              {PROFILE.aboutPage.trajectory.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <ol className="border-border-subtle border-t">
+                {EXPERIENCES.map((item) => (
+                  <li
+                    key={`${item.period}-${item.company}-${item.role}`}
+                    className="border-border-subtle grid gap-1 border-b py-4 text-xl md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)] md:items-baseline md:gap-4"
+                  >
+                    <span className="text-text-secondary text-base">{item.period}</span>
+                    <span>{item.company}</span>
+                    <span className="text-text-primary font-semibold">{item.role}</span>
+                  </li>
+                ))}
+              </ol>
+              <SocialLinks />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-[var(--section-space)]" aria-labelledby="titulo-proposito">
+        <Container>
+          <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
+            <Reveal>
+              <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
+                02 / Propósito
+              </p>
+              <h2
+                id="titulo-proposito"
+                className="max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
+              >
+                O meu propósito sempre foi dar o meu melhor e impactar positivamente.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1} className="text-text-secondary grid max-w-[62ch] gap-6">
+              {PROFILE.aboutPage.purpose.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+    </>
+  )
+}

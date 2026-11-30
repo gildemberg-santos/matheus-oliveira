@@ -3,13 +3,22 @@
 !docs/
 !docs/**
 
-# Arquivos locais e gerados
-.env
-.env.local
+# Dependências e build
 node_modules/
 dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Ambiente e logs
+.env
+.env.*
+!.env.example
 *.log
+
+# Sistema / editores
 .DS_Store
 
-# Exportações temporárias de PDF (as definitivas viram WebP em assets/)
+# Temporários
 *.tmp
+_site/

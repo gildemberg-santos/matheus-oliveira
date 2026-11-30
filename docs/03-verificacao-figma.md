@@ -27,32 +27,32 @@ Como o link aponta para o frame de cores, a verificação direta foi feita nos t
 ### 2.1 Primitivas (9/9)
 
 | Token do frame | Valor no Figma | `css/tokens.css` |
-|---|---|---|
-| `neutral/000` | `#FFFFFF` | `#ffffff` |
-| `neutral/050` | `#FCFCFC` | `#fcfcfc` |
-| `neutral/200` | `#E6E6E6` | `#e6e6e6` |
-| `neutral/400` | `#B8B8B8` | `#b8b8b8` |
-| `neutral/500` | `#767676` | `#767676` |
-| `neutral/700` | `#414141` | `#414141` |
-| `neutral/950` | `#000000` | `#000000` |
-| `orange/500` | `#FE3702` | `#fe3702` |
-| `orange/600` | `#D83C12` | `#d83c12` |
+| -------------- | -------------- | ---------------- |
+| `neutral/000`  | `#FFFFFF`      | `#ffffff`        |
+| `neutral/050`  | `#FCFCFC`      | `#fcfcfc`        |
+| `neutral/200`  | `#E6E6E6`      | `#e6e6e6`        |
+| `neutral/400`  | `#B8B8B8`      | `#b8b8b8`        |
+| `neutral/500`  | `#767676`      | `#767676`        |
+| `neutral/700`  | `#414141`      | `#414141`        |
+| `neutral/950`  | `#000000`      | `#000000`        |
+| `orange/500`   | `#FE3702`      | `#fe3702`        |
+| `orange/600`   | `#D83C12`      | `#d83c12`        |
 
 ### 2.2 Aplicação semântica (11/11)
 
-| Token | Referência no Figma | Implementado |
-|---|---|---|
-| `background/page` | `neutral/050` | `var(--neutral-050)` |
-| `background/inverse` | `neutral/950` | `var(--neutral-950)` |
-| `surface/default` | `neutral/000` | `var(--neutral-000)` |
-| `text/primary` | `neutral/950` | `var(--neutral-950)` |
-| `text/secondary` | `neutral/700` | `var(--neutral-700)` |
-| `text/muted` | `neutral/500` | `var(--neutral-500)` |
-| `text/inverse` | `neutral/000` | `var(--neutral-000)` |
-| `text/on-dark-secondary` | `neutral/400` | `var(--neutral-400)` |
-| `border/subtle` | `neutral/200` | `var(--neutral-200)` |
-| `action/primary` | `orange/500` | `var(--orange-500)` |
-| `action/hover` | `orange/600` | `var(--orange-600)` |
+| Token                    | Referência no Figma | Implementado         |
+| ------------------------ | ------------------- | -------------------- |
+| `background/page`        | `neutral/050`       | `var(--neutral-050)` |
+| `background/inverse`     | `neutral/950`       | `var(--neutral-950)` |
+| `surface/default`        | `neutral/000`       | `var(--neutral-000)` |
+| `text/primary`           | `neutral/950`       | `var(--neutral-950)` |
+| `text/secondary`         | `neutral/700`       | `var(--neutral-700)` |
+| `text/muted`             | `neutral/500`       | `var(--neutral-500)` |
+| `text/inverse`           | `neutral/000`       | `var(--neutral-000)` |
+| `text/on-dark-secondary` | `neutral/400`       | `var(--neutral-400)` |
+| `border/subtle`          | `neutral/200`       | `var(--neutral-200)` |
+| `action/primary`         | `orange/500`        | `var(--orange-500)`  |
+| `action/hover`           | `orange/600`        | `var(--orange-600)`  |
 
 Aplicação observada: fundo `#FCFCFC` no `body`, faixa de CTA em `#FE3702`, rodapé em `#000000` com texto secundário `#B8B8B8`, hero em `#767676` com destaque em `#000000`. Nenhum hexadecimal aparece fora de `css/tokens.css`.
 
@@ -69,14 +69,14 @@ Aplicação observada: fundo `#FCFCFC` no `body`, faixa de CTA em `#FE3702`, rod
 
 Método: extração das imagens incorporadas aos 7 PDFs com `pdfimages -png`, composição da máscara de transparência (`smask`) quando presente, normalização para `200 × 200` e comparação por RMSE com cada WebP de `assets/images/`. Valores abaixo de `0,01` indicam a mesma imagem com recompressão/reamostragem.
 
-| Asset | Origem | RMSE |
-|---|---|---|
-| `portrait/matheus-apresentacao.webp` | `Portfólio · Desktop-1`, imagem 006 (3024×4032), reamostrada para 768×1024 | 0,0077 |
-| `portrait/matheus-sobre.webp` | `Portfólio · Desktop`, imagem 000 (800×800) | 0,0061 |
-| `cases/follow-up-01..04.webp` | `Página Fup`, imagens 000/002/004/006 | 0,0029–0,0035 |
-| `cases/whatsapp-suite-01..04.webp` | `Whats Suite`, imagens 000/002/004/006 | 0,0040–0,0060 |
-| `cases/shopbot-01.webp` | `Shopbot-1`, imagem 000 | 0,0043 |
-| `cases/shopbot-02.webp` | `Shopbot-1`, imagem 002 + máscara 003 (753×544) | 0,0064 |
+| Asset                                | Origem                                                                     | RMSE          |
+| ------------------------------------ | -------------------------------------------------------------------------- | ------------- |
+| `portrait/matheus-apresentacao.webp` | `Portfólio · Desktop-1`, imagem 006 (3024×4032), reamostrada para 768×1024 | 0,0077        |
+| `portrait/matheus-sobre.webp`        | `Portfólio · Desktop`, imagem 000 (800×800)                                | 0,0061        |
+| `cases/follow-up-01..04.webp`        | `Página Fup`, imagens 000/002/004/006                                      | 0,0029–0,0035 |
+| `cases/whatsapp-suite-01..04.webp`   | `Whats Suite`, imagens 000/002/004/006                                     | 0,0040–0,0060 |
+| `cases/shopbot-01.webp`              | `Shopbot-1`, imagem 000                                                    | 0,0043        |
+| `cases/shopbot-02.webp`              | `Shopbot-1`, imagem 002 + máscara 003 (753×544)                            | 0,0064        |
 
 ### 3.1 Correção de falso positivo
 
@@ -96,14 +96,14 @@ Comparação do topo da home (até 1500 px) entre o PDF `Portfólio · Desktop-1
 
 **Coerente:** texto do hero, tratamento em três linhas com “Product Designer” em preto e o restante em cinza, parágrafo introdutório, fundo claro e cores do header/nav.
 
-| Ponto | Frame exportado | Site | Situação |
-|---|---|---|---|
-| Nome no hero | “Matheus Almeida” | “Matheus Oliveira” | Correção decidida pelo titular (`AGENTS.md`) |
-| Cargo no header | “Product Designer” acima do nome | “PRODUCT DESIGNER” abaixo do nome, em caixa alta | Corrigido na §7 |
-| “Esse sou eu ↓” | à direita, após o parágrafo (x ≈ 1291 no frame) | à esquerda, abaixo da imagem | Corrigido na §7 |
-| Imagem do topo | foto de pessoa à direita | imagem 604×720 à esquerda (ver §3.2) | Arquivo trocado na §7; posição à direita não foi alterada |
-| Tela de automações de disparo | imagem 002 (920×544) à esquerda do retrato | era inexistente no site | Adicionada na §8; o texto da interface está na imagem, não na camada de texto do PDF |
-| `01 / SOBRE` | presente no frame | começa abaixo da área comparada (y ≈ 1346 no site) | Não foi possível confirmar visualmente no recorte; existe no HTML |
+| Ponto                         | Frame exportado                                 | Site                                               | Situação                                                                             |
+| ----------------------------- | ----------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Nome no hero                  | “Matheus Almeida”                               | “Matheus Oliveira”                                 | Correção decidida pelo titular (`AGENTS.md`)                                         |
+| Cargo no header               | “Product Designer” acima do nome                | “PRODUCT DESIGNER” abaixo do nome, em caixa alta   | Corrigido na §7                                                                      |
+| “Esse sou eu ↓”               | à direita, após o parágrafo (x ≈ 1291 no frame) | à esquerda, abaixo da imagem                       | Corrigido na §7                                                                      |
+| Imagem do topo                | foto de pessoa à direita                        | imagem 604×720 à esquerda (ver §3.2)               | Arquivo trocado na §7; posição à direita não foi alterada                            |
+| Tela de automações de disparo | imagem 002 (920×544) à esquerda do retrato      | era inexistente no site                            | Adicionada na §8; o texto da interface está na imagem, não na camada de texto do PDF |
+| `01 / SOBRE`                  | presente no frame                               | começa abaixo da área comparada (y ≈ 1346 no site) | Não foi possível confirmar visualmente no recorte; existe no HTML                    |
 
 Na auditoria original, nenhum ponto tinha sido alterado. Na correção de §7, cargo e link foram ajustados conforme o frame; a posição da imagem e o bloco de automações permanecem como estavam por não haver decisão suficiente.
 
@@ -133,15 +133,15 @@ Na auditoria original, nenhum ponto tinha sido alterado. Na correção de §7, c
 
 Escopo escolhido pelo titular: implementar os achados com fonte no Figma e trocar o retrato da home pela imagem 006 (3024×4032).
 
-| Achado | Arquivo | Mudança |
-|---|---|---|
-| Cargo no header | `index.html`, `sobre/index.html` e 3 cases | `Product Designer` passou a vir antes do nome; `text-transform: uppercase` removido em `.brand__role` |
-| Cargo no header | `css/layout.css` | `margin-top` do cargo trocado por `margin-bottom` para preservar o espaçamento |
-| “Esse sou eu ↓” | `index.html`, `css/components.css` | Link movido para depois do parágrafo e alinhado à direita via `.hero > .hero__link { justify-self: end; }` |
-| Retrato da home | `assets/images/portrait/matheus-apresentacao.webp`, `index.html` | Imagem 006 do frame reamostrada para 768×1024; `width`/`height` atualizados |
-| `action/hover` | `css/layout.css` | Faixa de CTA usa `--color-action-hover` em `:hover` e `:focus-within`; branco sobre `#D83C12` = 4,59:1 |
-| Contraste do marcador | `css/components.css` | `—` das listas de case trocado de `text/muted` (4,43:1) para `text/secondary` (9,95:1) |
-| `shopbot-02.webp` | nenhum | Nenhuma troca: arquivo já era o do Figma (falso positivo corrigido na §3.1) |
+| Achado                | Arquivo                                                          | Mudança                                                                                                    |
+| --------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Cargo no header       | `index.html`, `sobre/index.html` e 3 cases                       | `Product Designer` passou a vir antes do nome; `text-transform: uppercase` removido em `.brand__role`      |
+| Cargo no header       | `css/layout.css`                                                 | `margin-top` do cargo trocado por `margin-bottom` para preservar o espaçamento                             |
+| “Esse sou eu ↓”       | `index.html`, `css/components.css`                               | Link movido para depois do parágrafo e alinhado à direita via `.hero > .hero__link { justify-self: end; }` |
+| Retrato da home       | `assets/images/portrait/matheus-apresentacao.webp`, `index.html` | Imagem 006 do frame reamostrada para 768×1024; `width`/`height` atualizados                                |
+| `action/hover`        | `css/layout.css`                                                 | Faixa de CTA usa `--color-action-hover` em `:hover` e `:focus-within`; branco sobre `#D83C12` = 4,59:1     |
+| Contraste do marcador | `css/components.css`                                             | `—` das listas de case trocado de `text/muted` (4,43:1) para `text/secondary` (9,95:1)                     |
+| `shopbot-02.webp`     | nenhum                                                           | Nenhuma troca: arquivo já era o do Figma (falso positivo corrigido na §3.1)                                |
 
 Não foram alterados nesta rodada: posição da imagem na home, nome do hero, fonte, URLs pendentes e `alt` do retrato. A tela do sistema foi acrescentada na §8, por pedido posterior do titular.
 
@@ -155,11 +155,11 @@ Pedido do titular: manter na home a tela de sistema que aparece ao lado da foto 
 
 **Mudança:**
 
-| Arquivo | Mudança |
-|---|---|
-| `assets/images/home/tela-automacoes.webp` | Nova imagem WebP 920×544 gerada da imagem 002 do PDF; RMSE `0,0044` contra a origem |
-| `index.html` | `.hero-media` com a tela à esquerda e o retrato à direita, após o link “Esse sou eu ↓” |
-| `css/components.css` | Grid de duas colunas em 768 px+ (`2fr / 1fr`, compatível com 920:472 do frame) e empilhamento em 375 px; gap de `--space-4` (16 px, igual ao frame). **Posteriormente alterado na §10:** as imagens passaram a ficar lado a lado em todas as larguras, por decisão do titular |
+| Arquivo                                   | Mudança                                                                                                                                                                                                                                                                       |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/images/home/tela-automacoes.webp` | Nova imagem WebP 920×544 gerada da imagem 002 do PDF; RMSE `0,0044` contra a origem                                                                                                                                                                                           |
+| `index.html`                              | `.hero-media` com a tela à esquerda e o retrato à direita, após o link “Esse sou eu ↓”                                                                                                                                                                                        |
+| `css/components.css`                      | Grid de duas colunas em 768 px+ (`2fr / 1fr`, compatível com 920:472 do frame) e empilhamento em 375 px; gap de `--space-4` (16 px, igual ao frame). **Posteriormente alterado na §10:** as imagens passaram a ficar lado a lado em todas as larguras, por decisão do titular |
 
 O texto da interface está dentro da imagem; não foi transcrito como HTML para não duplicar conteúdo nem inventar rótulos. O `alt` descreve a tela de forma genérica e segue sujeito à revisão B8.
 
@@ -171,7 +171,7 @@ O texto da interface está dentro da imagem; não foi transcrito como HTML para 
 
 Verificação de `https://matheus-oliveira.onrender.com/index.html` e das 5 páginas: HTML/CSS/JS publicados idênticos ao commit local; 200 em todas as páginas e assets; console e rede sem erros; imagens carregadas; links internos e âncoras válidos; 375/768/1280 px sem rolagem horizontal; Lighthouse 100 em Accessibility, SEO e Best Practices.
 
-**Irregularidade corrigida:** o link da marca tinha `aria-label="Matheus Oliveira — página inicial"`, que não continha o texto visível “Product Designer” — axe `label-content-name-mismatch` (WCAG 2.5.3, impacto *serious*) nas 5 páginas. O `aria-label` passou a ser `"Product Designer Matheus Oliveira — página inicial"`. Após a mudança, o nome acessível contém o texto visível e o Lighthouse não reporta mais a falha.
+**Irregularidade corrigida:** o link da marca tinha `aria-label="Matheus Oliveira — página inicial"`, que não continha o texto visível “Product Designer” — axe `label-content-name-mismatch` (WCAG 2.5.3, impacto _serious_) nas 5 páginas. O `aria-label` passou a ser `"Product Designer Matheus Oliveira — página inicial"`. Após a mudança, o nome acessível contém o texto visível e o Lighthouse não reporta mais a falha.
 
 **Pendências sem mudança:** `og:image` e `canonical` (dependem do domínio definitivo, B5), `alt` do retrato (B8) e validação visual final com o titular (T36).
 
@@ -185,35 +185,35 @@ Pedido do titular: verificar tela de automações e retrato em diferentes resolu
 
 Com o CSS anterior, o título do hero tinha piso de `3rem` (48 px). A palavra “possibilidades.” impunha `min-content` de ≈352 px ao grid, fazendo o `.hero` e o `.hero-media` ultrapassarem a margem da página:
 
-| Largura | `scrollWidth` antes | `clientWidth` | Situação |
-|---:|---:|---:|---|
-| 320 px | 372 px | 320 px | rolagem horizontal; tela 352×208 e retrato 352×470 |
-| 360 px | 372 px | 360 px | rolagem horizontal |
-| 375 px | 375 px | 375 px | sem rolagem, mas retrato com 470 px de altura |
-| 768 px | 768 px | 768 px | sem rolagem; tela 467×276 e retrato 234×312 |
-| 1280 px | 1280 px | 1280 px | sem rolagem; tela 786×465 e retrato 393×524 |
+| Largura | `scrollWidth` antes | `clientWidth` | Situação                                           |
+| ------: | ------------------: | ------------: | -------------------------------------------------- |
+|  320 px |              372 px |        320 px | rolagem horizontal; tela 352×208 e retrato 352×470 |
+|  360 px |              372 px |        360 px | rolagem horizontal                                 |
+|  375 px |              375 px |        375 px | sem rolagem, mas retrato com 470 px de altura      |
+|  768 px |              768 px |        768 px | sem rolagem; tela 467×276 e retrato 234×312        |
+| 1280 px |             1280 px |       1280 px | sem rolagem; tela 786×465 e retrato 393×524        |
 
 O problema vinha do título, não das imagens: elas apenas herdavam a largura do grid.
 
 ### 10.2 Decisão aplicada
 
-| Arquivo | Mudança |
-|---|---|
-| `css/tokens.css` | `--font-size-hero` passou de `clamp(3rem, 6.5vw, 5.875rem)` para `clamp(2.375rem, 6.5vw, 5.875rem)` (38 px no piso; 94 px em 1440 px). O texto continua quebrando só em espaços — sem `overflow-wrap` que corte palavras. |
+| Arquivo              | Mudança                                                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `css/tokens.css`     | `--font-size-hero` passou de `clamp(3rem, 6.5vw, 5.875rem)` para `clamp(2.375rem, 6.5vw, 5.875rem)` (38 px no piso; 94 px em 1440 px). O texto continua quebrando só em espaços — sem `overflow-wrap` que corte palavras.                              |
 | `css/components.css` | `.hero-media` usa `grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)` e `align-items:end` em **todas** as larguras; `.hero-media .portrait` tem `width:100%`. O gap é `--space-2` (8 px) abaixo de 768 px e `--space-4` (16 px) a partir de 768 px. |
 
 A geometria do frame exportado ajuda a escolher o alinhamento: o retrato aparece em `x≈703, y≈469, 743×991` e a tela em `x≈16, y≈784, 920×544` (coordenadas do PDF divididas por 1,5). Ou seja, o retrato é mais alto e começa acima da tela. `align-items:end` reproduz essa relação relativa sem sobrepor o texto do hero; a coluna `2fr/1fr` definida em T37 foi mantida para preservar a legibilidade da interface dentro da captura.
 
 ### 10.3 Resultado verificado
 
-| Largura | Tela | Retrato | Lado a lado | `scrollWidth` = `clientWidth` |
-|---:|---:|---:|:---:|:---:|
-| 320 px | 181×107 | 91×121 | sim | sim |
-| 360 px | 208×123 | 104×139 | sim | sim |
-| 375 px | 218×129 | 109×145 | sim | sim |
-| 414 px | 244×144 | 122×163 | sim | sim |
-| 768 px | 467×276 | 234×312 | sim | sim |
-| 1280 px | 786×465 | 393×524 | sim | sim |
+| Largura |    Tela | Retrato | Lado a lado | `scrollWidth` = `clientWidth` |
+| ------: | ------: | ------: | :---------: | :---------------------------: |
+|  320 px | 181×107 |  91×121 |     sim     |              sim              |
+|  360 px | 208×123 | 104×139 |     sim     |              sim              |
+|  375 px | 218×129 | 109×145 |     sim     |              sim              |
+|  414 px | 244×144 | 122×163 |     sim     |              sim              |
+|  768 px | 467×276 | 234×312 |     sim     |              sim              |
+| 1280 px | 786×465 | 393×524 |     sim     |              sim              |
 
 Em todas as larguras as imagens ficam lado a lado e com as bases alinhadas. No mobile a tela recebe a maior parte da largura (181 px em 320 px e 218 px em 375 px) para preservar ao máximo a legibilidade da interface; o retrato fica proporcionalmente menor, sem crop do rosto e sem sair da margem. O gap é 8 px no mobile e 16 px a partir de 768 px. As 5 páginas foram medidas em 320/360/375/768/1280 px e nenhuma apresenta rolagem horizontal. HTML, imagens e links não foram alterados.
 
@@ -227,12 +227,12 @@ Pedido do titular: revisar o espaço entre "Voltar", título, subtítulo e tags 
 
 `pdftotext -bbox-layout` nos 3 PDFs de case devolve as mesmas posições para os quatro itens: link "Voltar" em `y≈32–55`, título em `y≈145–385`, subtítulo em `y≈407–439` e tags em `y≈507–533`. Como as caixas dos glifos Type 3 são infladas, a medição definitiva foi feita contando pixels escuros na renderização a 72 dpi:
 
-| Item | Faixa de tinta no frame 1440 |
-|---|---|
-| "Voltar para página anterior" | 38–48 px |
-| Título (2 linhas) | 179–267 e 273–365 px |
-| Subtítulo | 414–433 px |
-| Pílulas das tags | 494–547 px |
+| Item                          | Faixa de tinta no frame 1440 |
+| ----------------------------- | ---------------------------- |
+| "Voltar para página anterior" | 38–48 px                     |
+| Título (2 linhas)             | 179–267 e 273–365 px         |
+| Subtítulo                     | 414–433 px                   |
+| Pílulas das tags              | 494–547 px                   |
 
 Intervalos entre faixas: **131 px** ("Voltar"→título), **49 px** (título→subtítulo) e **61 px** (subtítulo→tags). A implementação anterior deixava 142/115/74 px, com o maior intervalo no lugar errado.
 
@@ -240,13 +240,13 @@ Intervalos entre faixas: **131 px** ("Voltar"→título), **49 px** (título→s
 
 `css/tokens.css` passa a ter três tokens de espaçamento, usados por `.case-hero__inner` em `css/components.css`:
 
-| Token / regra | Valor | Elemento |
-|---|---|---|
-| `--space-2` | 8 px | `padding-top` do `.case-hero` |
-| `--space-2` | 8 px | `margin-top` de `.case-hero__inner > .case-back` |
-| `--case-hero-back-gap` | `clamp(var(--space-3), 2vw, var(--space-5))` | `.case-back` (margin-bottom) |
-| `--case-hero-title-gap` | `clamp(var(--space-5), 3.4vw, var(--space-7))` | `.case-hero__title` |
-| `--case-hero-subtitle-gap` | `clamp(var(--space-5), 3.9vw, var(--space-8))` | `.case-hero__subtitle` |
+| Token / regra              | Valor                                          | Elemento                                         |
+| -------------------------- | ---------------------------------------------- | ------------------------------------------------ |
+| `--space-2`                | 8 px                                           | `padding-top` do `.case-hero`                    |
+| `--space-2`                | 8 px                                           | `margin-top` de `.case-hero__inner > .case-back` |
+| `--case-hero-back-gap`     | `clamp(var(--space-3), 2vw, var(--space-5))`   | `.case-back` (margin-bottom)                     |
+| `--case-hero-title-gap`    | `clamp(var(--space-5), 3.4vw, var(--space-7))` | `.case-hero__title`                              |
+| `--case-hero-subtitle-gap` | `clamp(var(--space-5), 3.9vw, var(--space-8))` | `.case-hero__subtitle`                           |
 
 A primeira versão reproduzia a relação do frame ("Voltar" bem afastado, título próximo do subtítulo e tags um pouco abaixo). Em dois pedidos do titular no mesmo dia, os intervalos que envolvem "Voltar" foram reduzidos: o header passou a ficar a 16 px do link em todas as larguras e o link a 12–24 px do título, conforme a largura. Título→subtítulo e subtítulo→tags permanecem como na medição do frame. O `margin-top` do link foi escopado ao cabeçalho para não alterar o "VOLTAR ↑" do fim do case. Nenhum HTML, imagem ou link foi alterado nesta rodada; os valores visíveis ficaram concentrados em `css/tokens.css`.
 
@@ -255,20 +255,20 @@ A primeira versão reproduzia a relação do frame ("Voltar" bem afastado, títu
 Gaps entre caixas dos elementos, idênticos nos 3 cases, no estado final após as duas reduções pedidas pelo titular:
 
 | Largura | Header→"Voltar" | "Voltar"→título | Título→subtítulo | Subtítulo→tags | Rolagem horizontal |
-|---:|---:|---:|---:|---:|:---:|
-| 320 px | 16 px | 12 px | 24 px | 24 px | não |
-| 375 px | 16 px | 12 px | 24 px | 24 px | não |
-| 768 px | 16 px | 15,36 px | 26,11 px | 29,94 px | não |
-| 1280 px | 16 px | 24 px | 43,52 px | 49,91 px | não |
-| 1440 px | 16 px | 24 px | 48 px | 56,16 px | não |
+| ------: | --------------: | --------------: | ---------------: | -------------: | :----------------: |
+|  320 px |           16 px |           12 px |            24 px |          24 px |        não         |
+|  375 px |           16 px |           12 px |            24 px |          24 px |        não         |
+|  768 px |           16 px |        15,36 px |         26,11 px |       29,94 px |        não         |
+| 1280 px |           16 px |           24 px |         43,52 px |       49,91 px |        não         |
+| 1440 px |           16 px |           24 px |            48 px |       56,16 px |        não         |
 
 Evolução dos dois intervalos em 375/768/1280/1440 px:
 
-| Etapa | Header→"Voltar" | "Voltar"→título |
-|---|---|---|
+| Etapa                   | Header→"Voltar"          | "Voltar"→título          |
+| ----------------------- | ------------------------ | ------------------------ |
 | Primeira versão (frame) | 112/112/150,39/163,19 px | 32/55,28/92,16/103,67 px |
-| Primeira redução | 48 px em todas | 24/34,55/57,59/64 px |
-| Estado final | 16 px em todas | 12/15,36/24/24 px |
+| Primeira redução        | 48 px em todas           | 24/34,55/57,59/64 px     |
+| Estado final            | 16 px em todas           | 12/15,36/24/24 px        |
 
 Captura de tela do case Follow-up a 1440 px, no estado final: faixas de tinta em 26–59 (header), 124–139 ("Voltar"), 190–282 e 287–380 (título), 429–449 e 461–476 (subtítulo) e 541–585 (tags). Intervalos resultantes: **65 px** do fim do header ao "Voltar" e **51 px** do "Voltar" ao título, contra 212 px e 131 px na primeira versão. Título→subtítulo segue em 49 px e subtítulo→tags em 65 px, próximos dos 49/61 px do frame. O subtítulo ainda quebra em duas linhas na largura desktop porque `max-width: 56ch` é menor que a largura do texto no frame; isso não foi mudado para manter o escopo restrito ao espaçamento.
 
@@ -330,13 +330,13 @@ Pedido do titular: não só os títulos das seções dos cases, mas **todos os t
 
 Foram alteradas as regras que ainda usavam `var(--font-weight-bold)` em título:
 
-| Arquivo | Seletor | Antes | Depois |
-|---|---|---:|---:|
-| `css/components.css` | `.hero__title`, `.section-heading`, `.case-hero__title` | 700 | 600 |
-| `css/components.css` | `.project-card__title` | 700 | 600 |
-| `css/components.css` | `.case-section__body h3` | 700 | 600 |
-| `css/layout.css` | `.cta-band__title` | 700 | 600 |
-| `css/layout.css` | `.site-footer__title` | 700 | 600 |
+| Arquivo              | Seletor                                                 | Antes | Depois |
+| -------------------- | ------------------------------------------------------- | ----: | -----: |
+| `css/components.css` | `.hero__title`, `.section-heading`, `.case-hero__title` |   700 |    600 |
+| `css/components.css` | `.project-card__title`                                  |   700 |    600 |
+| `css/components.css` | `.case-section__body h3`                                |   700 |    600 |
+| `css/layout.css`     | `.cta-band__title`                                      |   700 |    600 |
+| `css/layout.css`     | `.site-footer__title`                                   |   700 |    600 |
 
 `.case-section__title` e `.timeline__role` já usavam 600. Permaneceram em 700 o logo (`.brand`) e o link grande das faixas CTA (`.cta-band__link`), por não serem títulos. Nenhum token novo, HTML, cor, tamanho ou altura foi alterado.
 

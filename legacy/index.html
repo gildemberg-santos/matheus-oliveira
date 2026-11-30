@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio de Matheus Oliveira, Product Designer com mais de 7 anos de experiência em produtos digitais.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Matheus Oliveira — Product Designer">
+  <meta property="og:description" content="Portfólio de Matheus Oliveira, Product Designer com mais de 7 anos de experiência em produtos digitais.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Matheus Oliveira — Product Designer</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body id="topo">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Product Designer Matheus Oliveira — página inicial">
+        <span class="brand__role">Product Designer</span>
+        <span class="brand__name">Matheus Oliveira</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">
+        <span class="visually-hidden">Menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav class="site-nav" id="site-nav" data-site-nav data-open="false" aria-label="Navegação principal">
+        <a href="#portfolio">Projetos</a>
+        <a href="sobre/">Sobre</a>
+        <a href="#contato">Contato <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section" aria-labelledby="titulo-inicio">
+      <div class="section__inner">
+        <div class="hero">
+          <h1 class="hero__title" id="titulo-inicio">
+            <span class="hero__title-line">Olá, sou Matheus Oliveira —</span>
+            <span class="hero__title-line"><span class="hero__title-highlight">Product Designer</span> para pessoas,</span>
+            <span class="hero__title-line">produtos e novas possibilidades.</span>
+          </h1>
+          <div class="hero__row">
+            <p class="hero__intro">Mais de 7 anos construindo soluções simples para situações complexas através de empatia, processos, priorizações, testes e muita empatia.</p>
+            <a class="hero__link" href="#sobre">Esse sou eu ↓</a>
+          </div>
+          <!-- Par tela do sistema + retrato conforme frame exportado da home. -->
+          <div class="hero-media">
+            <img class="hero-media__screen" src="assets/images/home/tela-automacoes.webp" width="920" height="544" alt="Tela de automações de disparos do sistema" loading="lazy" decoding="async">
+            <img class="portrait" src="assets/images/portrait/matheus-apresentacao.webp" width="768" height="1024" alt="Imagem de apresentação de Matheus Oliveira" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="section__inner split">
+        <div>
+          <p class="section-label">01 / Sobre</p>
+          <h2 class="section-heading" id="titulo-sobre">Ideias em movimento.</h2>
+        </div>
+        <div class="body-copy">
+          <p class="lead">A vida me ensinou que tudo é mudança e que as pessoas são a parte mais importante do processo e a rapidez de testar é o diferencial. Acertar e errar faz parte, mas nunca parar.</p>
+          <a class="pill-link" href="sobre/"><span>Mais sobre mim</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio" aria-labelledby="titulo-portfolio">
+      <div class="section__inner">
+        <div>
+          <p class="section-label">02 / Portfólio</p>
+          <h2 class="section-heading section-heading--portfolio" id="titulo-portfolio">Cases de trabalho</h2>
+        </div>
+
+        <ul class="project-list">
+          <li class="project-card">
+            <p class="project-card__meta">01 / Product Design</p>
+            <h3 class="project-card__title">Sistema de Follow-up para além da janela de 24 horas</h3>
+            <p class="project-card__description">Sequência de mensagens para reengajar leads durante o atendimento.</p>
+            <a class="project-card__link" href="projetos/follow-up-24h/"><span>Ver projeto</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="project-card">
+            <p class="project-card__meta">02 / Product Design</p>
+            <h3 class="project-card__title">WhatsApp Suite — A nova era da Leadster</h3>
+            <p class="project-card__description">Agentes de IA que atuam dentro do seu número e plataforma de atendimento humano.</p>
+            <a class="project-card__link" href="projetos/whatsapp-suite/"><span>Ver projeto</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="project-card">
+            <p class="project-card__meta">03 / UX/UI Design</p>
+            <h3 class="project-card__title">Tudo em um único lugar — Unificando produtos</h3>
+            <p class="project-card__description">Navegação entre produtos facilitada e partindo do mesmo ponto.</p>
+            <span class="project-card__link project-card__link--pending">Página do projeto em preparação</span>
+          </li>
+          <li class="project-card">
+            <p class="project-card__meta">04 / UX/UI Design — Estratégia</p>
+            <h3 class="project-card__title">ShopBot — Agentes de IA para lojas virtuais</h3>
+            <p class="project-card__description">Inteligência Artificial respondendo e recomendando produtos.</p>
+            <a class="project-card__link" href="projetos/shopbot/"><span>Ver projeto</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="project-card">
+            <p class="project-card__meta">05 / Design &amp; Inovação</p>
+            <h3 class="project-card__title">Democratizando o acesso a seguro veicular</h3>
+            <p class="project-card__description">Acione o socorro veicular direto do seu automóvel.</p>
+            <a class="project-card__link" href="https://medium.com/@matheuuusalmeida98/democratizando-e-agilizando-a-assist%C3%AAncia-veicular-com-a-vw-play-27e5518b2b72" target="_blank" rel="noopener noreferrer"><span>Ver projeto</span><span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contato">
+    <div class="site-footer__cta">
+      <p class="site-footer__cta-title">Vamos criar juntos?</p>
+    </div>
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__title">Conecte-se.
+            <span class="site-footer__line">pelo <a class="site-footer__link" href="https://www.linkedin.com/in/matheus-oliveira-b61917142/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></span>
+          </p>
+        </div>
+        <div>
+          <p class="site-footer__label">Contato</p>
+          <p class="site-footer__contact">Fale comigo pelo LinkedIn</p>
+          <p class="site-footer__info">Santa Bárbara D'Oeste - SP<br>Disponível para novos projetos (híbrido na região de Campinas e remoto para todos os lugares).</p>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Matheus Oliveira. Todos os direitos reservados.</span>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
