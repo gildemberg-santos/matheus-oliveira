@@ -22,7 +22,7 @@ export function About() {
               </p>
               <h1
                 id="titulo-sobre"
-                className="max-w-[18ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
+                className="text-text-muted max-w-[18ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] font-semibold"
               >
                 {PROFILE.aboutPage.title}
               </h1>
