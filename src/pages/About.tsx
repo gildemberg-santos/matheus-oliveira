@@ -28,19 +28,24 @@ export function About() {
               </h1>
             </Reveal>
 
-            <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
+            <div className="grid items-start gap-8 md:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] md:items-center md:gap-12 lg:gap-16">
               <Reveal>
-                <img
-                  className="w-full max-w-[28rem]"
-                  src="/assets/images/portrait/matheus-sobre.webp"
-                  width={568}
-                  height={713}
-                  alt="Imagem de apresentação de Matheus Oliveira"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <figure className="border-border-subtle bg-surface overflow-hidden rounded-[var(--radius-card)] border">
+                  <img
+                    className="block h-auto w-full object-cover"
+                    src="/assets/images/portrait/matheus-sobre.webp"
+                    width={568}
+                    height={713}
+                    alt="Imagem de apresentação de Matheus Oliveira"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
               </Reveal>
-              <Reveal delay={0.1} className="text-text-secondary grid max-w-[62ch] gap-6">
+              <Reveal
+                delay={0.1}
+                className="text-text-secondary grid max-w-[62ch] gap-6 text-base leading-relaxed md:text-[1.0625rem]"
+              >
                 {PROFILE.aboutPage.intro.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
