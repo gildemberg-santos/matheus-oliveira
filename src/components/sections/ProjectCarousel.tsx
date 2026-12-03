@@ -23,11 +23,19 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
     return () => clearInterval(id)
   }, [reduced, next, images.length])
 
+  // Compute translateX using useMemo with proper dependencies
+  // The key insight: useMemo recalculates when active OR images changes
   const translatedX = useMemo(() => {
     if (images.length <= 1) return 0
     const width = images[0].width
     return -active * (width + 16)
   }, [active, images])
+
+  // Compute carousel height using useMemo
+  const carouselHeight = useMemo(() => {
+    if (images.length === 0) return 0
+    return images[0]?.height || 0
+  }, [images])
 
   const dotClass =
     'carousel-dot rounded-full bg-white/30 hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 w-2 h-2 transition-colors duration-200'
@@ -41,12 +49,12 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
     >
       {/* Slides container */}
       <div
-        className="carousel-track border-border-subtle bg-surface min-h-[280px] overflow-hidden rounded-[var(--radius-card)] border"
-        style={{ transform: `translateX(${translatedX}px)` }}
+        className="carousel-track border-border-subtle bg-surface overflow-hidden rounded-[var(--radius-card)] border"
+        style={{ height: `${carouselHeight}px`, transform: `translateX(${translatedX}px)` }}
       >
         {images.map((img, i) => (
           <div
-            key={img.src}
+            key={i}
             className="carousel-slide absolute inset-0 flex items-center justify-center"
             style={{
               opacity: i === active ? 1 : 0,
