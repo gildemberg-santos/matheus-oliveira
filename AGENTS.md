@@ -7,7 +7,7 @@
 
 > Este arquivo é a fonte de verdade para agentes de código e para quem trabalhar no projeto. Leia inteiro antes de editar. Em caso de conflito, prevalece nesta ordem: **1)** este arquivo; **2)** `README.md`; **3)** decisões registradas em `docs/`.
 >
-> **Estado atual (29/11/2026):** migração aprovada pelo titular para React SPA (decisão 1A/2B/3A/4B). O site vanilla anterior foi movido para `legacy/` como referência temporária. A base React está em implementação; conteúdo real existente (Home, Sobre, 3 cases, LinkedIn, artigo Medium do card 05) deve ser preservado. Não inventar conteúdo biográfico, métricas, links ou depoimentos.
+> **Estado atual:** V1 concluída em React SPA (React 19 + TypeScript + Vite + Tailwind). Conteúdo real existente deve ser preservado. Pendências e decisões estão em `docs/01-status.md`.
 
 ---
 
@@ -27,7 +27,7 @@
 
 ## 2. Como um agente deve trabalhar
 
-1. Leia este arquivo, `README.md`, `docs/00-inventario-pdfs.md`, `docs/01-plano-implementacao.md` e `docs/02-tarefas.md` antes de editar. Verifique `git status --short` e não sobrescreva trabalho em andamento.
+1. Leia este arquivo, `README.md`, `docs/00-inventario-pdfs.md` e `docs/01-status.md` antes de editar. Verifique `git status --short` e não sobrescreva trabalho em andamento.
 2. Faça a menor mudança que resolve o pedido. Não misture refatoração grande, redesign e conteúdo novo sem necessidade.
 3. Não invente conteúdo pessoal, projetos, métricas ou depoimentos. Peça o texto fonte.
 4. Toda mudança de comportamento vem com verificação: lint/typecheck/build/teste quando disponíveis; verificação manual responsiva/acessível registrada na entrega.
@@ -93,7 +93,6 @@ src/
   utils/
   styles/
 public/assets/
-legacy/              # referência temporária do site vanilla; remover após migração consolidada
 docs/
 system deginer/
 ```
@@ -152,7 +151,6 @@ Verificação manual antes de concluir mudanças visuais/conteúdo:
 
 - Branch principal: `main`. Preferir branches curtas para trabalho significativo.
 - Conventional Commits em português: `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `test:`.
-- Não commitar `legacy/` como lixo acidental nem remover referência antes de migração consolidada sem decisão.
 - PR/entrega deve descrever: o que mudou, como testar, riscos e pendências.
 
 ---

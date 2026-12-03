@@ -196,7 +196,6 @@ Resumo dos números publicados nos cases:
 
 ## 8. Arquivos relacionados
 
-- `docs/01-plano-implementacao.md` — estrutura de pastas, fases e critérios de aceite.
-- `docs/02-tarefas.md` — backlog com IDs, dependências e status.
+- `docs/01-status.md` — estado atual, decisões e pendências.
 - `docs/fontes/textos-pdfs.md` — texto bruto extraído dos 7 PDFs.
 - `AGENTS.md` — regras de trabalho do agente neste repositório.

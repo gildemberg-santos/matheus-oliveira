@@ -2,7 +2,7 @@
 
 Portfólio pessoal de Matheus Oliveira, reconstruído como SPA em React.
 
-**Status em 29/11/2026:** migração aprovada pelo titular (1A, 2B, 3A, 4B). O site vanilla anterior foi movido para `legacy/` como referência durante a migração. A nova base React/Vite/TypeScript/Tailwind está sendo montada com o conteúdo real já existente (Home, Sobre e 3 cases publicados).
+**Status:** V1 concluída em React SPA. Conteúdo real preservado (Home, Sobre e 3 cases publicados). Pendências externas registradas em `docs/01-status.md`.
 
 ## Stack
 
@@ -27,9 +27,7 @@ make build
 make test
 ```
 
-Equivalentes npm também disponíveis (`npm run dev`, `npm test`, etc.). `make test`/`npm test` executam lint, typecheck e build.
-
-`npm test` executa lint, typecheck e build.
+Equivalentes npm também disponíveis (`npm run dev`, `npm test` etc.). `make test`/`npm test` executam lint, typecheck e build.
 
 ## Rotas implementadas
 
@@ -65,8 +63,7 @@ src/
   utils/
   styles/
 public/assets/      # imagens e favicon usados pela aplicação
-legacy/             # site vanilla anterior (referência temporária)
-docs/               # inventário, plano, tarefas e fontes
+docs/               # status, inventário e fontes de referência
 system deginer/     # PDFs de origem, somente leitura
 ```
 
@@ -80,7 +77,6 @@ system deginer/     # PDFs de origem, somente leitura
 ## Documentação
 
 - `AGENTS.md` — regras de trabalho e governança do repositório.
+- `docs/01-status.md` — estado atual, rotas, decisões e pendências.
 - `docs/00-inventario-pdfs.md` — inventário visual/conteúdo dos PDFs.
-- `docs/01-plano-implementacao.md` — plano e mapa.
-- `docs/02-tarefas.md` — backlog e verificações.
-- `docs/03-verificacao-figma.md` — auditoria de coerência visual.
+- `docs/fontes/textos-pdfs.md` — texto bruto extraído dos PDFs (fonte).
