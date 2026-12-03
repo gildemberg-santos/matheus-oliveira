@@ -12,7 +12,6 @@ Portfólio pessoal de Matheus Oliveira, reconstruído como SPA em React.
 - Tailwind CSS
 - Framer Motion
 - React Icons
-- React Hook Form (preparado para formulários)
 - Zustand (estado global/UI)
 - Axios (preparado para serviços)
 - ESLint + Prettier + Husky + lint-staged
@@ -34,18 +33,19 @@ Equivalentes npm também disponíveis (`npm run dev`, `npm test`, etc.). `make t
 
 ## Rotas implementadas
 
-| Rota                       | Conteúdo                                                            |
-| -------------------------- | ------------------------------------------------------------------- |
-| `/`                        | Home com hero, sobre, portfólio e rodapé                            |
-| `/sobre`                   | Trajetória, timeline e propósito                                    |
-| `/projetos`                | Lista de projetos/cases                                             |
-| `/projetos/follow-up-24h`  | Case Follow-up                                                      |
-| `/projetos/whatsapp-suite` | Case WhatsApp Suite                                                 |
-| `/projetos/shopbot`        | Case Shopbot                                                        |
-| `/experiencia`             | Timeline profissional                                               |
-| `/blog`                    | Placeholder honesto (sem conteúdo inventado)                        |
-| `/contato`                 | Contato via LinkedIn + formulário com validação, sem envio simulado |
-| `*` / `/404`               | Página não encontrada                                               |
+| Rota                       | Conteúdo                                                  |
+| -------------------------- | --------------------------------------------------------- |
+| `/`                        | Home com hero, sobre, portfólio e rodapé                  |
+| `/sobre`                   | Trajetória, timeline e propósito                          |
+| `/projetos`                | Lista de projetos/cases (rota de apoio; não está no menu) |
+| `/projetos/follow-up-24h`  | Case Follow-up                                            |
+| `/projetos/whatsapp-suite` | Case WhatsApp Suite                                       |
+| `/projetos/shopbot`        | Case Shopbot                                              |
+| `/experiencia`             | Timeline profissional                                     |
+| `/blog`                    | Placeholder honesto (sem conteúdo inventado)              |
+| `*` / `/404`               | Página não encontrada                                     |
+
+O item "Contato" do menu não tem página: abre o perfil do LinkedIn em nova aba. O item "Projetos" rola para a seção de portfólio da home (`/#portfolio`) em vez de abrir a página `/projetos`.
 
 ## Estrutura
 
@@ -77,8 +77,8 @@ system deginer/     # PDFs de origem, somente leitura
 
 - Nome publicado: **Matheus Oliveira**.
 - Conteúdo biográfico/numérico vem dos PDFs e confirmações do titular; não inventar dados.
-- Pendências herdadas: B2 (conteúdo completo cards 03/05), B3 (currículo, demo ShopBot, link externo WhatsApp Suite), B4 (fonte definitiva), B5 (domínio/canonical/sitemap absoluto), B6 (case onboarding), B8 (revisão de `alt`).
-- LinkedIn e artigo Medium do card 05 já estão confirmados e publicados.
+- Pendências herdadas: B2 (conteúdo completo cards 03/05), B3 (demo ShopBot, link externo WhatsApp Suite), B4 (fonte definitiva), B5 (domínio/canonical/sitemap absoluto), B6 (case onboarding), B8 (revisão de `alt`).
+- LinkedIn e artigo Medium do card 05 já estão confirmados e publicados; currículo em PDF está publicado e baixável.
 
 ## Documentação
 

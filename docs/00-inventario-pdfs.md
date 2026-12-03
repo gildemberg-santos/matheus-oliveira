@@ -139,7 +139,7 @@ Linhas do hero aplicadas em `index.html`:
 | 2019 – 2021 | Retina Web | Designer Gráfico       |
 | 2019 – 2019 | Ober       | Estagiário             |
 
-- Links "Meu currículo" e "Meu LinkedIn" (16).
+- Botões "Meu currículo" (preto, baixa o PDF de 4 páginas) e "Meu LinkedIn" (branco com borda preta, abre o perfil) (16).
 - "O meu propósito" (68) com dois parágrafos (21) e rodapé padrão.
 
 ### Case (padrão dos 4 PDFs de projeto)
@@ -174,16 +174,16 @@ Resumo dos números publicados nos cases:
 
 ## 7. Decisões e pendências
 
-| Item                                            | Situação                                                                                                                                              |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nome de exibição                                | **Definido:** Matheus Oliveira em todo o site                                                                                                         |
-| Mapa de páginas                                 | **Definido:** `Desktop-1` = home; `Desktop` = Sobre                                                                                                   |
-| Cases sem PDF                                   | **Parcial:** card 03 aguarda conteúdo completo; card 05 segue sem página própria, mas "Ver projeto" aponta para o artigo externo confirmado           |
-| Case de onboarding                              | **Pendente:** incluir como página própria ou manter fora                                                                                              |
-| URLs de CTAs e links                            | Links internos, "Ver projeto", LinkedIn e artigo externo do card 05 resolvidos; pendentes currículo, demo do ShopBot e link externo do WhatsApp Suite |
-| Fonte tipográfica                               | **Pendente:** pilha do sistema como provisória; sugestão Inter self-hosted                                                                            |
-| Domínio, `canonical`, `og:image`, `sitemap.xml` | **Pendente:** necessário para URL absoluta; favicon e `og:title`/`og:description`/`og:type`/`og:locale` já presentes                                  |
-| Uso das imagens dos PDFs                        | Extraídas e convertidas para WebP em `assets/images/`; descrições de `alt` aguardam revisão do titular                                                |
+| Item                                            | Situação                                                                                                                                                     |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Nome de exibição                                | **Definido:** Matheus Oliveira em todo o site                                                                                                                |
+| Mapa de páginas                                 | **Definido:** `Desktop-1` = home; `Desktop` = Sobre                                                                                                          |
+| Cases sem PDF                                   | **Parcial:** card 03 aguarda conteúdo completo; card 05 segue sem página própria, mas "Ver projeto" aponta para o artigo externo confirmado                  |
+| Case de onboarding                              | **Pendente:** incluir como página própria ou manter fora                                                                                                     |
+| URLs de CTAs e links                            | Links internos, "Ver projeto", LinkedIn, currículo em PDF e artigo externo do card 05 resolvidos; pendentes demo do ShopBot e link externo do WhatsApp Suite |
+| Fonte tipográfica                               | **Pendente:** pilha do sistema como provisória; sugestão Inter self-hosted                                                                                   |
+| Domínio, `canonical`, `og:image`, `sitemap.xml` | **Pendente:** necessário para URL absoluta; favicon e `og:title`/`og:description`/`og:type`/`og:locale` já presentes                                         |
+| Uso das imagens dos PDFs                        | Extraídas e convertidas para WebP em `assets/images/`; descrições de `alt` aguardam revisão do titular                                                       |
 
 ### URLs confirmadas pelo titular
 

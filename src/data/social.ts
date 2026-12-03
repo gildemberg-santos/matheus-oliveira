@@ -2,12 +2,18 @@ import { SITE } from '@/constants/site'
 import type { SocialLink } from '@/types/content'
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { id: 'linkedin', label: 'LinkedIn', href: SITE.linkedin, external: true },
   {
     id: 'curriculo',
     label: 'Meu currículo',
-    href: '',
-    pending: true,
-    note: 'Currículo a confirmar pelo titular (B3).',
+    href: SITE.resume,
+    download: SITE.resumeFileName,
+    variant: 'pill',
+  },
+  {
+    id: 'linkedin',
+    label: 'Meu LinkedIn',
+    href: SITE.linkedin,
+    external: true,
+    variant: 'pill-outline',
   },
 ]

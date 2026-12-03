@@ -1,9 +1,12 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { SEO } from '@/components/shared/SEO'
 import { Reveal } from '@/components/shared/Reveal'
 import { Container } from '@/components/ui/Container'
+import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
+import { Eyebrow } from '@/components/ui/Eyebrow'
+import { Heading } from '@/components/ui/Heading'
 import { CaseBanner } from '@/components/sections/CaseBanner'
 import { getProjectBySlug } from '@/data/projects'
 import type { CaseSection } from '@/types/content'
@@ -19,18 +22,22 @@ export function ProjectDetail() {
       <SEO title={project.title} description={project.description} />
       <section className="pt-2 pb-[var(--section-space)]" aria-labelledby="titulo-case">
         <Container className="gap-0">
-          <Link
-            to="/projetos"
-            className="mt-2 mb-[clamp(0.75rem,2vw,1.5rem)] inline-flex min-h-[var(--target-min)] w-fit items-center text-base no-underline hover:underline"
+          <Button
+            href="/#portfolio"
+            variant="ghost"
+            className="mt-2 mb-[clamp(0.75rem,2vw,1.5rem)] w-fit"
           >
             ← Voltar para projetos
-          </Link>
-          <h1
+          </Button>
+          <Heading
+            as="h1"
+            variant="display"
+            muted
             id="titulo-case"
-            className="text-text-muted mb-[clamp(1.5rem,3.4vw,3rem)] max-w-[24ch] text-[clamp(2.375rem,6.5vw,5.875rem)] leading-[1.05] font-semibold"
+            className="mb-[clamp(1.5rem,3.4vw,3rem)] max-w-[24ch]"
           >
             {project.title}
-          </h1>
+          </Heading>
           {project.subtitle && (
             <p className="text-text-secondary mb-[clamp(1.5rem,3.9vw,4rem)] max-w-[56ch]">
               {project.subtitle}
@@ -62,29 +69,14 @@ export function ProjectDetail() {
           aria-label={project.ctaBand.title}
         >
           <Container className="flex flex-wrap items-center justify-between gap-6">
-            <h2 className="text-[clamp(2.25rem,5.4vw,4.875rem)] leading-[1.12] font-semibold">
+            <Heading as="h2" variant="cta">
               {project.ctaBand.title}
-            </h2>
+            </Heading>
             {project.ctaBand.href ? (
-              project.ctaBand.external ? (
-                <a
-                  href={project.ctaBand.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-bg-inverse text-text-inverse inline-flex min-h-[var(--target-min)] items-center gap-2 rounded-[var(--radius-pill)] px-8 py-3.5 text-base no-underline hover:underline"
-                >
-                  <span>{project.ctaBand.linkLabel}</span>
-                  <FiArrowUpRight aria-hidden="true" />
-                </a>
-              ) : (
-                <Link
-                  to={project.ctaBand.href}
-                  className="bg-bg-inverse text-text-inverse inline-flex min-h-[var(--target-min)] items-center gap-2 rounded-[var(--radius-pill)] px-8 py-3.5 text-base no-underline hover:underline"
-                >
-                  <span>{project.ctaBand.linkLabel}</span>
-                  <FiArrowUpRight aria-hidden="true" />
-                </Link>
-              )
+              <Button href={project.ctaBand.href} external={project.ctaBand.external}>
+                <span>{project.ctaBand.linkLabel}</span>
+                <FiArrowUpRight aria-hidden="true" />
+              </Button>
             ) : project.ctaBand.note ? (
               <span className="text-base">{project.ctaBand.note}</span>
             ) : null}
@@ -98,12 +90,9 @@ export function ProjectDetail() {
 
       <section className="py-[var(--section-space)]" aria-label="Voltar aos projetos">
         <Container>
-          <Link
-            to="/projetos"
-            className="border-text-primary text-text-primary inline-flex min-h-[var(--target-min)] items-center rounded-[var(--radius-pill)] border px-4 py-2 text-base no-underline hover:underline"
-          >
+          <Button href="/#portfolio" variant="outline">
             VOLTAR ↑
-          </Link>
+          </Button>
         </Container>
       </section>
     </>
@@ -119,20 +108,11 @@ function CaseSectionBlock({ section }: { section: CaseSection }) {
       <Container>
         <div className="grid items-start gap-[var(--grid-gap)] md:grid-cols-2">
           <Reveal>
-            <p className="text-text-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
-              {section.label}
-            </p>
-            <h2
-              id={`titulo-${section.id}`}
-              className="text-[clamp(2rem,4.7vw,4.25rem)] leading-[1.12] font-semibold"
-            >
+            <Eyebrow>{section.label}</Eyebrow>
+            <Heading as="h2" variant="case" id={`titulo-${section.id}`}>
               {section.title}
-            </h2>
-            {section.meta && (
-              <p className="border-text-primary text-text-primary mt-6 inline-flex min-h-[var(--target-min)] items-center rounded-[var(--radius-pill)] border px-4 py-2 text-[1.0625rem] tracking-[0.12em] uppercase">
-                {section.meta}
-              </p>
-            )}
+            </Heading>
+            {section.meta && <Badge className="mt-6">{section.meta}</Badge>}
           </Reveal>
           <Reveal delay={0.05} className="text-text-secondary grid max-w-[62ch] gap-6">
             {section.paragraphs?.map((p) => (

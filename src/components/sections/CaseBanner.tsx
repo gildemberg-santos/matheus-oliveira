@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import type { ProjectImage } from '@/types/content'
 
 const SLOTS_4 = ['lead', 'top', 'bottom-left', 'bottom-right'] as const

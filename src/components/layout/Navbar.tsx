@@ -1,15 +1,22 @@
 import { useEffect, useRef } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { HiMenu, HiX } from 'react-icons/hi'
 import { SITE, NAV_ITEMS } from '@/constants/site'
+import { ExternalLink } from '@/components/shared/ExternalLink'
 import { Container } from '@/components/ui/Container'
 import { useUIStore } from '@/context/ui-store'
 import { cn } from '@/utils/cn'
+import type { NavItem } from '@/types/content'
 
 export function Navbar() {
   const { mobileMenuOpen, toggleMobileMenu, closeMobileMenu } = useUIStore()
   const location = useLocation()
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+
+  const isItemActive = (item: NavItem) =>
+    item.hash
+      ? location.pathname === '/' && location.hash === `#${item.hash}`
+      : location.pathname === item.href
 
   useEffect(() => {
     closeMobileMenu()
@@ -59,20 +66,29 @@ export function Navbar() {
           aria-label="Navegação principal"
           className="hidden items-center gap-6 md:flex"
         >
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.href}
-              className={({ isActive }) =>
-                cn(
+          {NAV_ITEMS.map((item) =>
+            item.external ? (
+              <ExternalLink
+                key={item.label}
+                href={item.href}
+                className="inline-flex min-h-[var(--target-min)] items-center text-[1.0625rem] no-underline hover:underline"
+              >
+                {item.label}
+              </ExternalLink>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.href}
+                aria-current={isItemActive(item) ? 'location' : undefined}
+                className={cn(
                   'inline-flex min-h-[var(--target-min)] items-center text-[1.0625rem] no-underline hover:underline',
-                  isActive && 'underline decoration-2',
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+                  isItemActive(item) && 'underline decoration-2',
+                )}
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
       </Container>
 
@@ -109,21 +125,31 @@ export function Navbar() {
             </button>
           </div>
           <div className="grid gap-2">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.label}
-                to={item.href}
-                onClick={closeMobileMenu}
-                className={({ isActive }) =>
-                  cn(
+            {NAV_ITEMS.map((item) =>
+              item.external ? (
+                <ExternalLink
+                  key={item.label}
+                  href={item.href}
+                  onClick={closeMobileMenu}
+                  className="flex min-h-[var(--target-min)] items-center text-lg no-underline hover:underline"
+                >
+                  {item.label}
+                </ExternalLink>
+              ) : (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  onClick={closeMobileMenu}
+                  aria-current={isItemActive(item) ? 'location' : undefined}
+                  className={cn(
                     'flex min-h-[var(--target-min)] items-center text-lg no-underline hover:underline',
-                    isActive && 'underline decoration-2',
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+                    isItemActive(item) && 'underline decoration-2',
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </div>
         </aside>
       </div>

@@ -1,36 +1,32 @@
 import { Container } from '@/components/ui/Container'
+import { ExternalLink } from '@/components/shared/ExternalLink'
+import { Eyebrow } from '@/components/ui/Eyebrow'
+import { Heading } from '@/components/ui/Heading'
 import { SITE } from '@/constants/site'
 
 export function Footer() {
   return (
     <footer className="bg-bg-inverse text-text-inverse pt-8 pb-6" id="contato">
       <Container className="bg-action text-text-primary mb-16 rounded-[var(--radius-card)] px-4 py-12 md:px-8">
-        <p className="text-[clamp(2rem,5vw,4.5rem)] leading-[1.12] font-semibold">
+        <Heading as="p" variant="band">
           Vamos criar juntos?
-        </p>
+        </Heading>
       </Container>
       <Container>
         <div className="grid gap-[var(--grid-gap)] md:grid-cols-2">
           <div>
-            <p className="text-text-inverse text-[clamp(2rem,5vw,4.5rem)] leading-[1.12] font-semibold">
+            <Heading as="p" variant="band" className="text-text-inverse">
               Conecte-se.
               <span className="block">
                 pelo{' '}
-                <a
-                  className="text-action hover:underline"
-                  href={SITE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <ExternalLink className="text-action" href={SITE.linkedin}>
                   LinkedIn <span aria-hidden="true">↗</span>
-                </a>
+                </ExternalLink>
               </span>
-            </p>
+            </Heading>
           </div>
           <div>
-            <p className="text-text-on-dark-secondary mb-6 text-[0.8125rem] tracking-[0.12em] uppercase">
-              Contato
-            </p>
+            <Eyebrow tone="on-dark">Contato</Eyebrow>
             <p className="text-[clamp(1.25rem,2vw,1.875rem)] leading-[1.12]">
               Fale comigo pelo LinkedIn
             </p>

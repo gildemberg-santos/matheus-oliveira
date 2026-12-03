@@ -1,7 +1,7 @@
 # AGENTS.md — Matheus Oliveira
 
 **Versão:** 2.0
-**Atualizado em:** 29/11/2026
+**Atualizado em:** 03/12/2026
 **Stack:** React 19 + TypeScript + Vite + Tailwind CSS + React Router (SPA)
 **Aplica-se a:** todo o repositório
 
@@ -66,7 +66,7 @@
 | Estilo        | Tailwind CSS + tokens/CSS vars em `src/styles`                                |
 | Animação      | Framer Motion, com respeito a `prefers-reduced-motion`                        |
 | Ícones        | React Icons                                                                   |
-| Formulários   | React Hook Form (quando houver formulário real)                               |
+| Formulários   | React Hook Form (quando houver formulário real; não instalado na V1)          |
 | Estado global | Zustand para UI/estado global leve; Context apenas quando fizer sentido local |
 | HTTP          | Axios em `src/services` quando necessário                                     |
 | Qualidade     | ESLint, Prettier, Husky, lint-staged                                          |
@@ -140,7 +140,7 @@ Verificação manual antes de concluir mudanças visuais/conteúdo:
 ## 7. Conteúdo e pendências herdadas
 
 - **B2:** cards 03/05 têm título/categoria/descrição; falta conteúdo completo das páginas próprias. Card 05 tem link externo Medium confirmado.
-- **B3:** faltam currículo, demo ShopBot e link externo WhatsApp Suite. Nunca usar link falso.
+- **B3:** currículo publicado em PDF baixável (`public/assets/documents/matheus-oliveira-curriculo.pdf`); faltam demo ShopBot e link externo WhatsApp Suite. Nunca usar link falso.
 - **B4:** fonte definitiva pendente.
 - **B5:** domínio definitivo pendente; não inventar canonical/og:image absoluto.
 - **B6:** case onboarding (`Shopbot.pdf`) pendente.

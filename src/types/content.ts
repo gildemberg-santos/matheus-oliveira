@@ -3,6 +3,8 @@ export type SocialLink = {
   label: string
   href: string
   external?: boolean
+  download?: string
+  variant?: 'pill' | 'pill-outline'
   pending?: boolean
   note?: string
 }
@@ -55,4 +57,4 @@ export type TimelineItem = {
   role: string
 }
 
-export type NavItem = { label: string; href: string; external?: boolean }
+export type NavItem = { label: string; href: string; external?: boolean; hash?: string }

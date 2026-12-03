@@ -10,7 +10,6 @@ const ProjectDetail = lazy(() =>
 )
 const Experience = lazy(() => import('@/pages/Experience').then((m) => ({ default: m.Experience })))
 const Blog = lazy(() => import('@/pages/Blog').then((m) => ({ default: m.Blog })))
-const Contact = lazy(() => import('@/pages/Contact').then((m) => ({ default: m.Contact })))
 const NotFound = lazy(() => import('@/pages/NotFound').then((m) => ({ default: m.NotFound })))
 
 function PageFallback() {
@@ -66,14 +65,6 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<PageFallback />}>
             <Blog />
-          </Suspense>
-        ),
-      },
-      {
-        path: '/contato',
-        element: (
-          <Suspense fallback={<PageFallback />}>
-            <Contact />
           </Suspense>
         ),
       },

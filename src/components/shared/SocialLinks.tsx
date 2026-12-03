@@ -1,18 +1,29 @@
+import { FiArrowUpRight, FiDownload } from 'react-icons/fi'
+import { Button } from '@/components/ui/Button'
 import { SOCIAL_LINKS } from '@/data/social'
-import { ExternalLink } from './ExternalLink'
 
 export function SocialLinks() {
   return (
     <div className="grid gap-2">
-      <ul className="text-text-secondary flex flex-wrap gap-x-6 gap-y-2 text-base">
+      <ul className="flex flex-wrap gap-3">
         {SOCIAL_LINKS.map((link) => (
           <li key={link.id}>
             {link.pending || !link.href ? (
               <span>{link.label}</span>
             ) : (
-              <ExternalLink href={link.href}>
-                {link.label} <span aria-hidden="true">↗</span>
-              </ExternalLink>
+              <Button
+                href={link.href}
+                external={link.external}
+                download={link.download}
+                variant={link.variant ?? 'outline'}
+              >
+                {link.label}
+                {link.download ? (
+                  <FiDownload aria-hidden="true" />
+                ) : (
+                  <FiArrowUpRight aria-hidden="true" />
+                )}
+              </Button>
             )}
           </li>
         ))}
