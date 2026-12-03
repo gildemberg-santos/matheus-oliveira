@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import type { ProjectImage } from '@/types/content'
 
@@ -23,12 +23,6 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
     return () => clearInterval(id)
   }, [reduced, next, images.length])
 
-  // Carousel height: use the tallest image so all slides fit
-  const carouselHeight = useMemo(() => {
-    if (images.length === 0) return 0
-    return Math.max(...images.map((img) => img.height))
-  }, [images])
-
   const dotBase =
     'carousel-dot rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all duration-200'
   const dotInactive = `${dotBase} bg-white/30 hover:bg-white/50 w-2 h-2`
@@ -36,19 +30,16 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
 
   return (
     <div
-      className="project-carousel relative"
+      className="project-carousel relative mx-auto w-full max-w-[960px]"
       aria-label="Carrossel de imagens do projeto"
       role="region"
     >
       {/* Slides container */}
-      <div
-        className="carousel-track border-border-subtle bg-surface relative overflow-hidden rounded-[var(--radius-card)] border"
-        style={{ height: `${carouselHeight}px` }}
-      >
+      <div className="carousel-track border-border-subtle bg-surface relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-card)] border">
         {images.map((img, i) => (
           <div
             key={i}
-            className="carousel-slide absolute inset-0 flex items-center justify-center"
+            className="carousel-slide absolute inset-0 flex items-center justify-center p-3 md:p-4"
             style={{
               opacity: i === active ? 1 : 0,
               transition: reduced ? 'none' : `opacity ${FADE_DURATION}s ease-in-out`,
