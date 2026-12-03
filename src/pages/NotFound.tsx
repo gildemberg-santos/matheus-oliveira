@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/ui/PageHeader'
 export function NotFound() {
   return (
     <>
-      <SEO title="Página não encontrada" />
+      <SEO title="Página não encontrada" noindex />
       <section className="py-[var(--section-space)]">
         <Container className="gap-6">
           <PageHeader

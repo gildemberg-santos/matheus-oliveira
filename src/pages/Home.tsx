@@ -1,5 +1,6 @@
 import { FiArrowUpRight } from 'react-icons/fi'
 import { SEO } from '@/components/shared/SEO'
+import { getAbsoluteSiteUrl } from '@/utils/siteUrl'
 import { Reveal } from '@/components/shared/Reveal'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
@@ -7,11 +8,46 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Heading } from '@/components/ui/Heading'
 import { ProjectList } from '@/components/sections/ProjectList'
 import { PROFILE } from '@/data/profile'
+import { PUBLISHED_PROJECTS } from '@/data/projects'
+import { SITE } from '@/constants/site'
+
+const HOME_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: getAbsoluteSiteUrl('/'),
+      inLanguage: SITE.lang,
+      description: SITE.description,
+    },
+    {
+      '@type': 'Person',
+      name: SITE.name,
+      url: getAbsoluteSiteUrl('/'),
+      image: getAbsoluteSiteUrl(SITE.ogImage),
+      jobTitle: SITE.role,
+      description: SITE.description,
+      sameAs: [SITE.linkedin],
+      knowsAbout: ['Product Design', 'UX Design', 'UI Design'],
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Cases de trabalho',
+      itemListElement: PUBLISHED_PROJECTS.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: project.title,
+        url: getAbsoluteSiteUrl(`/projetos/${project.slug}`),
+      })),
+    },
+  ],
+}
 
 export function Home() {
   return (
     <>
-      <SEO />
+      <SEO jsonLd={HOME_JSON_LD} />
       <section className="py-[var(--section-space)]" aria-labelledby="titulo-inicio">
         <Container className="grid gap-[var(--section-space)]">
           <div className="grid gap-6">
@@ -42,7 +78,7 @@ export function Home() {
                 width={920}
                 height={544}
                 alt="Tela de automações de disparos do sistema"
-                loading="lazy"
+                fetchPriority="high"
                 decoding="async"
               />
               <img

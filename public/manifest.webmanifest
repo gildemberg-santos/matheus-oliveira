@@ -1,0 +1,19 @@
+{
+  "name": "Matheus Oliveira — Product Designer",
+  "short_name": "Matheus Oliveira",
+  "description": "Portfólio de Matheus Oliveira, Product Designer com mais de 7 anos de experiência em produtos digitais.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f2ec",
+  "theme_color": "#f6f2ec",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

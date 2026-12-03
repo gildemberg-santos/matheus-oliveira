@@ -52,7 +52,8 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
               width={img.width}
               height={img.height}
               alt={img.alt}
-              loading="lazy"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'auto'}
               decoding="async"
               className="h-full w-full object-contain"
             />

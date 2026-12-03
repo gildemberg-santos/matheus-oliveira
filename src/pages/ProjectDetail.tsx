@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router-dom'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { SEO } from '@/components/shared/SEO'
+import { getAbsoluteSiteUrl } from '@/utils/siteUrl'
 import { Reveal } from '@/components/shared/Reveal'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
@@ -9,6 +10,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Heading } from '@/components/ui/Heading'
 import { ProjectCarousel } from '@/components/sections/ProjectCarousel'
 import { getProjectBySlug } from '@/data/projects'
+import { SITE } from '@/constants/site'
 import type { CaseSection } from '@/types/content'
 
 export function ProjectDetail() {
@@ -17,9 +19,59 @@ export function ProjectDetail() {
   if (!project) return <Navigate to="/404" replace />
   if (project.status !== 'published' || !project.sections) return <Navigate to="/" replace />
 
+  const projectUrl = getAbsoluteSiteUrl(`/projetos/${project.slug}`)
+  const heroImage = project.heroImages?.[0]
+  const projectImage = heroImage?.src
+  const projectImageAlt = heroImage?.alt || undefined
+  const projectJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.description,
+        url: projectUrl,
+        inLanguage: SITE.lang,
+        image: projectImage ? getAbsoluteSiteUrl(projectImage) : undefined,
+        author: {
+          '@type': 'Person',
+          name: SITE.name,
+          url: getAbsoluteSiteUrl('/'),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Início',
+            item: getAbsoluteSiteUrl('/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: project.title,
+            item: projectUrl,
+          },
+        ],
+      },
+    ],
+  }
+
   return (
     <>
-      <SEO title={project.title} description={project.description} />
+      <SEO
+        title={project.title}
+        description={project.description}
+        image={projectImage}
+        imageAlt={projectImageAlt}
+        imageWidth={heroImage?.width}
+        imageHeight={heroImage?.height}
+        imageType={projectImage ? 'image/webp' : undefined}
+        type="article"
+        jsonLd={projectJsonLd}
+      />
       <section className="pt-2 pb-[var(--section-space)]" aria-labelledby="titulo-case">
         <Container className="gap-0">
           <Button

@@ -1,1 +1,3 @@
-/* /index.html 200
+/sobre /index.html 200
+/projetos/* /index.html 200
+/404 /index.html 200

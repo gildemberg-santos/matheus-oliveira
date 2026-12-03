@@ -1,4 +1,5 @@
 import { SEO } from '@/components/shared/SEO'
+import { getAbsoluteSiteUrl } from '@/utils/siteUrl'
 import { Reveal } from '@/components/shared/Reveal'
 import { SocialLinks } from '@/components/shared/SocialLinks'
 import { Container } from '@/components/ui/Container'
@@ -7,6 +8,23 @@ import { Heading } from '@/components/ui/Heading'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline'
 import { PROFILE } from '@/data/profile'
+import { SITE } from '@/constants/site'
+
+const ABOUT_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: `Sobre — ${SITE.name}`,
+  url: getAbsoluteSiteUrl('/sobre'),
+  inLanguage: SITE.lang,
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.name,
+    jobTitle: SITE.role,
+    description: SITE.description,
+    image: getAbsoluteSiteUrl(SITE.ogImage),
+    sameAs: [SITE.linkedin],
+  },
+}
 
 export function About() {
   return (
@@ -14,6 +32,8 @@ export function About() {
       <SEO
         title="Sobre"
         description="Trajetória de Matheus Oliveira, Product Designer com mais de 7 anos de experiência em produtos digitais."
+        type="profile"
+        jsonLd={ABOUT_JSON_LD}
       />
 
       <section className="py-[var(--section-space)]" aria-labelledby="titulo-sobre">

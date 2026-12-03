@@ -57,7 +57,8 @@ export function CaseBanner({ images }: { images: ProjectImage[] }) {
             width={img.width}
             height={img.height}
             alt={img.alt}
-            loading="lazy"
+            loading={i === active ? 'eager' : 'lazy'}
+            fetchPriority={i === active ? 'high' : 'auto'}
             decoding="async"
             className="block h-full w-full object-cover"
           />
