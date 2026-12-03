@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type PropsWithChildren } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-type Props = PropsWithChildren<{ delay?: number; className?: string }>
+type RevealTag = 'div' | 'li'
 
-export function Reveal({ children, delay = 0, className }: Props) {
+type Props = PropsWithChildren<{ as?: RevealTag; delay?: number; className?: string }>
+
+export function Reveal({ as: Tag = 'div', children, delay = 0, className }: Props) {
   const reduced = useReducedMotion()
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLElement>(null)
   const [visible, setVisible] = useState(false)
   const canObserve = typeof IntersectionObserver !== 'undefined'
 
@@ -26,13 +28,13 @@ export function Reveal({ children, delay = 0, className }: Props) {
     return () => observer.disconnect()
   }, [reduced, canObserve])
 
-  if (reduced) return <div className={className}>{children}</div>
+  if (reduced) return <Tag className={className}>{children}</Tag>
 
   const shown = visible || !canObserve
 
   return (
-    <div
-      ref={ref}
+    <Tag
+      ref={ref as never}
       className={className}
       style={{
         opacity: shown ? 1 : 0,
@@ -41,6 +43,6 @@ export function Reveal({ children, delay = 0, className }: Props) {
       }}
     >
       {children}
-    </div>
+    </Tag>
   )
 }
