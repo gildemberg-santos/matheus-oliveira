@@ -57,9 +57,9 @@ export function ProjectDetail() {
 
       {project.heroImages && (
         <section className="py-[var(--section-space)]" aria-label="Imagens do projeto">
-          <Container>
+          <div className="mx-auto w-full max-w-[min(100vw-2rem,1600px)] px-[var(--page-gutter)]">
             <ProjectCarousel images={project.heroImages} />
-          </Container>
+          </div>
         </section>
       )}
 

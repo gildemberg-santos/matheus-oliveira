@@ -30,12 +30,12 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
 
   return (
     <div
-      className="project-carousel relative mx-auto w-full max-w-[960px]"
+      className="project-carousel relative w-full"
       aria-label="Carrossel de imagens do projeto"
       role="region"
     >
       {/* Slides container */}
-      <div className="carousel-track border-border-subtle bg-surface relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-card)] border">
+      <div className="carousel-track border-border-subtle bg-surface relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] border sm:aspect-[16/10] lg:aspect-[21/9]">
         {images.map((img, i) => (
           <div
             key={i}
