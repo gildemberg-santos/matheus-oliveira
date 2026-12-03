@@ -37,8 +37,17 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="border-text-on-dark-secondary text-text-on-dark-secondary mt-24 flex flex-wrap justify-between gap-4 border-t pt-6 text-sm">
+        <div className="border-text-on-dark-secondary text-text-on-dark-secondary mt-24 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-sm">
           <span>{SITE.copyright}</span>
+          <span>
+            Desenvolvido por{' '}
+            <ExternalLink
+              className="text-text-inverse inline-flex min-h-[var(--target-min)] items-center hover:underline"
+              href="https://www.linkedin.com/in/gildemberg-santos"
+            >
+              Gildemberg Santos <span aria-hidden="true">↗</span>
+            </ExternalLink>
+          </span>
           <a
             href="#"
             className="text-text-inverse inline-flex min-h-[var(--target-min)] items-center hover:underline"
