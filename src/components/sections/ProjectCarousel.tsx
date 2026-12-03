@@ -23,23 +23,16 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
     return () => clearInterval(id)
   }, [reduced, next, images.length])
 
-  // Compute translateX using useMemo with proper dependencies
-  // The key insight: useMemo recalculates when active OR images changes
-  const translatedX = useMemo(() => {
-    if (images.length <= 1) return 0
-    const width = images[0].width
-    return -active * (width + 16)
-  }, [active, images])
-
-  // Compute carousel height using useMemo
+  // Carousel height: use the tallest image so all slides fit
   const carouselHeight = useMemo(() => {
     if (images.length === 0) return 0
-    return images[0]?.height || 0
+    return Math.max(...images.map((img) => img.height))
   }, [images])
 
-  const dotClass =
-    'carousel-dot rounded-full bg-white/30 hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 w-2 h-2 transition-colors duration-200'
-  const activeDotClass = 'carousel-dot bg-primary w-3 h-3'
+  const dotBase =
+    'carousel-dot rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all duration-200'
+  const dotInactive = `${dotBase} bg-white/30 hover:bg-white/50 w-2 h-2`
+  const dotActive = `${dotBase} bg-primary w-3 h-3`
 
   return (
     <div
@@ -49,8 +42,8 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
     >
       {/* Slides container */}
       <div
-        className="carousel-track border-border-subtle bg-surface overflow-hidden rounded-[var(--radius-card)] border"
-        style={{ height: `${carouselHeight}px`, transform: `translateX(${translatedX}px)` }}
+        className="carousel-track border-border-subtle bg-surface relative overflow-hidden rounded-[var(--radius-card)] border"
+        style={{ height: `${carouselHeight}px` }}
       >
         {images.map((img, i) => (
           <div
@@ -58,8 +51,10 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
             className="carousel-slide absolute inset-0 flex items-center justify-center"
             style={{
               opacity: i === active ? 1 : 0,
-              transition: `opacity ${FADE_DURATION}s ease-in-out`,
+              transition: reduced ? 'none' : `opacity ${FADE_DURATION}s ease-in-out`,
+              pointerEvents: i === active ? 'auto' : 'none',
             }}
+            aria-hidden={i === active ? undefined : true}
           >
             <img
               src={img.src}
@@ -68,7 +63,7 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
               alt={img.alt}
               loading="lazy"
               decoding="async"
-              className="h-full max-h-full w-full max-w-full rounded-[var(--radius-card)] object-cover"
+              className="h-full w-full object-contain"
             />
           </div>
         ))}
@@ -120,7 +115,7 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
           <button
             key={i}
             type="button"
-            className={i === active ? activeDotClass : dotClass}
+            className={i === active ? dotActive : dotInactive}
             aria-label={`Slide ${i + 1} de ${images.length}`}
             onClick={() => setActive(i)}
           />
