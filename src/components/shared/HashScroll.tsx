@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
 
 export function HashScroll() {
   const { hash, pathname } = useLocation()
+  const navigationType = useNavigationType()
+
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '')
@@ -25,7 +27,12 @@ export function HashScroll() {
       raf = requestAnimationFrame(tryScroll)
       return () => cancelAnimationFrame(raf)
     }
-    window.scrollTo({ top: 0 })
-  }, [hash, pathname])
+
+    // Em navegação POP (back/forward), deixa o ScrollRestoration restaurar a posição.
+    if (navigationType !== 'POP') {
+      window.scrollTo({ top: 0 })
+    }
+  }, [hash, pathname, navigationType])
+
   return null
 }
