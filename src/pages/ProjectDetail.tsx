@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Heading } from '@/components/ui/Heading'
-import { CaseBanner } from '@/components/sections/CaseBanner'
+import { ProjectCarousel } from '@/components/sections/ProjectCarousel'
 import { getProjectBySlug } from '@/data/projects'
 import type { CaseSection } from '@/types/content'
 
@@ -58,7 +58,7 @@ export function ProjectDetail() {
       {project.heroImages && (
         <section className="py-[var(--section-space)]" aria-label="Imagens do projeto">
           <Container>
-            <CaseBanner images={project.heroImages} />
+            <ProjectCarousel images={project.heroImages} />
           </Container>
         </section>
       )}
@@ -78,7 +78,10 @@ export function ProjectDetail() {
                 <FiArrowUpRight aria-hidden="true" />
               </Button>
             ) : project.ctaBand.note ? (
-              <span className="text-base">{project.ctaBand.note}</span>
+              <span className="inline-flex items-center gap-2 text-base">
+                {project.ctaBand.note}
+                <FiArrowUpRight aria-hidden="true" />
+              </span>
             ) : null}
           </Container>
         </section>

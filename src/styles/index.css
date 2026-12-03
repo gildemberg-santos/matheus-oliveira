@@ -106,3 +106,89 @@ body {
     background-position: 100% 50%;
   }
 }
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Project Carousel */
+.carousel-track {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--animation-duration, 0.6s) ease-in-out;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+.carousel-prev,
+.carousel-next {
+  z-index: 10;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.carousel-prev:hover,
+.carousel-next:hover {
+  background: var(--color-surface);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: background var(--animation-duration, 0.3s) ease;
+}
+
+.carousel-dot:hover {
+  background: var(--color-text-primary);
+}
+
+.carousel-dot.focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.carousel-dot.active {
+  width: 12px;
+  height: 12px;
+  background: var(--color-action);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide {
+    transition: opacity 0.01s !important;
+  }
+}
