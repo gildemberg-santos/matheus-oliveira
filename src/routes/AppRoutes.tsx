@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
+import { Home } from '@/pages/Home'
 
-const Home = lazy(() => import('@/pages/Home').then((m) => ({ default: m.Home })))
 const About = lazy(() => import('@/pages/About').then((m) => ({ default: m.About })))
 const ProjectDetail = lazy(() =>
   import('@/pages/ProjectDetail').then((m) => ({ default: m.ProjectDetail })),
