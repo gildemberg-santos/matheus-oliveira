@@ -10,7 +10,7 @@ const ProjectDetail = lazy(() =>
 const NotFound = lazy(() => import('@/pages/NotFound').then((m) => ({ default: m.NotFound })))
 
 function PageFallback() {
-  return <div className="min-h-[40vh]" aria-hidden="true" />
+  return <div className="min-h-[100dvh]" aria-hidden="true" />
 }
 
 const router = createBrowserRouter([
