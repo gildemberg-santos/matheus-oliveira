@@ -1,5 +1,5 @@
-import { Container } from '@/components/ui/Container'
 import { ExternalLink } from '@/components/shared/ExternalLink'
+import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Heading } from '@/components/ui/Heading'
 import { SITE } from '@/constants/site'
@@ -40,7 +40,7 @@ export function Footer() {
         <div className="border-text-on-dark-secondary text-text-on-dark-secondary mt-24 flex flex-wrap justify-between gap-4 border-t pt-6 text-sm">
           <span>{SITE.copyright}</span>
           <a
-            href="#topo"
+            href="#"
             className="text-text-inverse inline-flex min-h-[var(--target-min)] items-center hover:underline"
           >
             Voltar ao topo ↑
