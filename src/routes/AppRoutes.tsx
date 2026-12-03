@@ -4,12 +4,9 @@ import { Layout } from '@/components/layout/Layout'
 
 const Home = lazy(() => import('@/pages/Home').then((m) => ({ default: m.Home })))
 const About = lazy(() => import('@/pages/About').then((m) => ({ default: m.About })))
-const Projects = lazy(() => import('@/pages/Projects').then((m) => ({ default: m.Projects })))
 const ProjectDetail = lazy(() =>
   import('@/pages/ProjectDetail').then((m) => ({ default: m.ProjectDetail })),
 )
-const Experience = lazy(() => import('@/pages/Experience').then((m) => ({ default: m.Experience })))
-const Blog = lazy(() => import('@/pages/Blog').then((m) => ({ default: m.Blog })))
 const NotFound = lazy(() => import('@/pages/NotFound').then((m) => ({ default: m.NotFound })))
 
 function PageFallback() {
@@ -37,34 +34,10 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/projetos',
-        element: (
-          <Suspense fallback={<PageFallback />}>
-            <Projects />
-          </Suspense>
-        ),
-      },
-      {
         path: '/projetos/:slug',
         element: (
           <Suspense fallback={<PageFallback />}>
             <ProjectDetail />
-          </Suspense>
-        ),
-      },
-      {
-        path: '/experiencia',
-        element: (
-          <Suspense fallback={<PageFallback />}>
-            <Experience />
-          </Suspense>
-        ),
-      },
-      {
-        path: '/blog',
-        element: (
-          <Suspense fallback={<PageFallback />}>
-            <Blog />
           </Suspense>
         ),
       },

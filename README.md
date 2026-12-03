@@ -33,19 +33,16 @@ Equivalentes npm também disponíveis (`npm run dev`, `npm test`, etc.). `make t
 
 ## Rotas implementadas
 
-| Rota                       | Conteúdo                                                  |
-| -------------------------- | --------------------------------------------------------- |
-| `/`                        | Home com hero, sobre, portfólio e rodapé                  |
-| `/sobre`                   | Trajetória, timeline e propósito                          |
-| `/projetos`                | Lista de projetos/cases (rota de apoio; não está no menu) |
-| `/projetos/follow-up-24h`  | Case Follow-up                                            |
-| `/projetos/whatsapp-suite` | Case WhatsApp Suite                                       |
-| `/projetos/shopbot`        | Case Shopbot                                              |
-| `/experiencia`             | Timeline profissional                                     |
-| `/blog`                    | Placeholder honesto (sem conteúdo inventado)              |
-| `*` / `/404`               | Página não encontrada                                     |
+| Rota                       | Conteúdo                                 |
+| -------------------------- | ---------------------------------------- |
+| `/`                        | Home com hero, sobre, portfólio e rodapé |
+| `/sobre`                   | Trajetória, timeline e propósito         |
+| `/projetos/follow-up-24h`  | Case Follow-up                           |
+| `/projetos/whatsapp-suite` | Case WhatsApp Suite                      |
+| `/projetos/shopbot`        | Case Shopbot                             |
+| `*` / `/404`               | Página não encontrada                    |
 
-O item "Contato" do menu não tem página: abre o perfil do LinkedIn em nova aba. O item "Projetos" rola para a seção de portfólio da home (`/#portfolio`) em vez de abrir a página `/projetos`.
+O item "Contato" do menu não tem página: abre o perfil do LinkedIn em nova aba. O item "Projetos" rola para a seção de portfólio da home (`/#portfolio`). Não existem páginas dedicadas de listagem de projetos, experiência ou blog: o portfólio fica na home e a trajetória em `/sobre`.
 
 ## Estrutura
 
