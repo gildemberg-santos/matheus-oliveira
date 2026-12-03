@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const distDir = resolve(__dirname, '../dist')
-const port = 4173
+const port = Number(process.env.PRERENDER_PORT || 4173)
 
 const routes = [
   '/',
