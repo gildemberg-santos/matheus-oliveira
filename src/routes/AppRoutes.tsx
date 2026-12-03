@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createHashRouter, RouterProvider } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 
 const Home = lazy(() => import('@/pages/Home').then((m) => ({ default: m.Home })))
@@ -13,7 +13,7 @@ function PageFallback() {
   return <div className="min-h-[40vh]" aria-hidden="true" />
 }
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     element: <Layout />,
     children: [
