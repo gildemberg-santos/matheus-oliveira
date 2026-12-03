@@ -45,7 +45,8 @@ export const PROJECTS: Project[] = [
     ctaBand: {
       title: 'Conheça o WhatsApp Suite',
       linkLabel: 'Conheça o WhatsApp',
-      href: '/projetos/whatsapp-suite',
+      href: 'https://leadster.com.br/agente-de-ia-para-whatsapp/?utm_source=branding&utm_medium=cpc&utm_campaign=Branding_leadster&utm_test=original',
+      external: true,
     },
     sections: [
       {
@@ -177,7 +178,12 @@ export const PROJECTS: Project[] = [
         position: 'bottom-right',
       },
     ],
-    ctaBand: { title: 'Conheça o WhatsApp Suite', note: 'Conheça o WhatsApp' },
+    ctaBand: {
+      title: 'Conheça o WhatsApp Suite',
+      linkLabel: 'Conheça o WhatsApp',
+      href: 'https://leadster.com.br/agente-de-ia-para-whatsapp/?utm_source=branding&utm_medium=cpc&utm_campaign=Branding_leadster&utm_test=original',
+      external: true,
+    },
     sections: [
       {
         id: 'problema',
@@ -314,7 +320,9 @@ export const PROJECTS: Project[] = [
     ],
     ctaBand: {
       title: 'Veja uma demo do ShopBot',
-      note: 'Endereço da demonstração a confirmar pelo titular (B3).',
+      linkLabel: 'Conheça o ShopBot',
+      href: 'https://leadster.com.br/demonstracao/shopbot/?utm_source=branding&utm_medium=cpc&utm_campaign=Branding_leadster',
+      external: true,
     },
     sections: [
       {
@@ -432,6 +440,148 @@ export const PROJECTS: Project[] = [
     href: 'https://medium.com/@matheuuusalmeida98/democratizando-e-agilizando-a-assist%C3%AAncia-veicular-com-a-vw-play-27e5518b2b72',
     external: true,
     status: 'external',
+  },
+  {
+    id: 'reduzindo-tempo-entrega',
+    slug: 'reduzindo-tempo-entrega',
+    order: '06',
+    category: 'Product Design',
+    title: 'Reduzindo o tempo de espera para entrega de valor',
+    description: 'Clientes configuram em minutos o que levava duas reuniões',
+    href: '/projetos/reduzindo-tempo-entrega',
+    status: 'published',
+    tags: ['UX Design', 'UI Design', 'Produto', 'Processo', 'Case real', 'Estratégia'],
+    subtitle: 'Clientes configuram em minutos o que levava duas reuniões',
+    heroImages: [
+      {
+        src: '/assets/images/cases/reduzimento-01.webp',
+        width: 315,
+        height: 733,
+        alt: '',
+        position: 'lead',
+      },
+      {
+        src: '/assets/images/cases/reduzimento-02.webp',
+        width: 315,
+        height: 733,
+        alt: '',
+        position: 'top',
+      },
+      {
+        src: '/assets/images/cases/reduzimento-03.webp',
+        width: 315,
+        height: 733,
+        alt: '',
+        position: 'bottom-left',
+      },
+      {
+        src: '/assets/images/cases/reduzimento-04.webp',
+        width: 315,
+        height: 733,
+        alt: '',
+        position: 'bottom-right',
+      },
+    ],
+    ctaBand: {
+      title: 'Conheça o WhatsApp Suite',
+      linkLabel: 'Conheça o WhatsApp',
+      href: 'https://leadster.com.br/agente-de-ia-para-whatsapp/?utm_source=branding&utm_medium=cpc&utm_campaign=Branding_leadster',
+      external: true,
+    },
+    sections: [
+      {
+        id: 'problema',
+        label: '01 / Problema',
+        title: 'Clientes estavam frustrados com o tempo até ativação do Agente',
+        paragraphs: [
+          'Com o lançamento do WhatsApp Suite e da promessa de Agentes de IA melhorando o atendimento, clientes entravam no processo de onboard da conta, com a expectativa de já terem a IA atuando desde o primeiro momento. Para isso, eles primeiro pagavam e depois iam para o produto.',
+          'A questão é que o processo até a implementação do Agente poderia levar até 40 dias e pedia pelo menos duas reuniões de onboard para conhecer e ativar os principais recursos da plataforma.',
+          'Isso gerava uma frustração muito grande e qualquer problema ficava muito maior e difícil da equipe de CS contornar.',
+        ],
+      },
+      {
+        id: 'papel',
+        label: '02 / Meu papel',
+        title: 'Reduzir o tempo de configuração de conta através do Design',
+        meta: 'Duração: 1 mês',
+        paragraphs: [
+          'Como Product Designer, atuei diretamente em entender a frustração dos clientes e o que eles precisavam do produto no primeiro momento. E busquei alinhamentos constantes com equipe de CS para entender o processo de onboard o ongoing deles.',
+          'Sendo assim, com insights apoiados em IA, alinhei com a equipe de stakeholders uma ação que poderíamos fazer, para acelerar a configuração inicial e diminuir a necessidade de reuniões.',
+          'Criei uma jornada de onboard através de telas em que os clientes apoiados com a equipe de CS já configurava de cara os principais recursos da plataforma de atendimento.',
+          'Validei com o time, alinhei com clientes e propomos que os primeiros clientes que comprassem após a a produção das telas, tivesse o meu acompanhamento junto, para ajuda e coleta de feedbacks.',
+        ],
+      },
+      {
+        id: 'processo',
+        label: '03 / Processo',
+        title: 'Gerar uma jornada ágil e simples',
+        meta: 'Metodologia: Ágil e Scrum',
+        blocks: [
+          {
+            heading: 'Descoberta',
+            paragraphs: [
+              'Entender frustração dos clientes e processo de trabalho da equipe de CS. Alinhar expectativas dos stakeholders. Era necessário dar liberdade para os clientes configurarem o necessário logo de início e irem direto para a geração de valor. Equipe de CS focava no mais importante: gerar o melhor agente de IA possível no menor tempo.',
+            ],
+          },
+          {
+            heading: 'Definição',
+            paragraphs: [
+              'Telas de onbaord antes do cliente entrar no produto. Equipe de CS só guiar e reduzir reuniões para focar em estratégia do Agente de IA.',
+            ],
+          },
+          {
+            heading: 'Design',
+            paragraphs: [
+              'Gerar jornadas de uso, JBTD, Wireframes com IA, protótipos navegáveis com Figma e IA. Validação entre times, testes com usuários, backlog e hand-off.',
+            ],
+          },
+          {
+            heading: 'Validação',
+            paragraphs: [
+              'Testes com usuários, testes internos e em QA. Gerenciamento de backlog, acompanhamento de métricas, estar junto nas primeiras implementações.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'aprendemos',
+        label: '04 / O que aprendemos',
+        title: 'Decisões-chave e Outcomes',
+        meta: 'Duração: 2 sprints',
+        blocks: [
+          {
+            heading: 'Decisões',
+            items: [
+              'Reduzir reuniões, diminuir tempo de implementação.',
+              'Telas de configurações simples e objetivas.',
+              'Pular configurações que não sejam prioritárias.',
+              'Equipe de CS apenas conectar caixa de entrada, cliente configura o resto: adiciona equipe, cria times, etiquetas de atendimento, horário, templates de conteúdo, csat e automações.',
+            ],
+          },
+          {
+            heading: 'Outcomes',
+            items: [
+              'Nem todos os passos são relevantes para todos, opção de pular todas as etapas.',
+              'Trabalhar com histórico de conversas para ir treinando o agente de ia desde o primeiro momento.',
+              'Adicionar vídeos de configuração da etapa em questão.',
+              'Alguém da equipe será necessário acompanhar.',
+              'Decisões chaves e Outcomes',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'resultados',
+        label: '05 / Resultados',
+        title: 'Navegação fluída, aumento na levantada de mão',
+        paragraphs: [
+          'Redução de 2 horas para 20 minutos das configurações principais da plataforma.',
+          'Redução de reuniões, de 2 para apenas uma.',
+          'Aumento na criação de Agentes de IA pela equipe de CS.',
+          'Diminuição em 10 dias para o lançamento do Agente de IA para contas que passaram por esse novo onboard.',
+        ],
+      },
+    ],
   },
 ]
 
