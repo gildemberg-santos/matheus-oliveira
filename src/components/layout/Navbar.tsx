@@ -96,6 +96,7 @@ export function Navbar() {
       <div
         className={cn('fixed inset-0 z-50 md:hidden', mobileMenuOpen ? '' : 'pointer-events-none')}
         aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen ? true : undefined}
       >
         <div
           className={cn(
