@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { ImageLightbox } from '@/components/shared/ImageLightbox'
 import type { ProjectImage } from '@/types/content'
 
 const AUTOPLAY_INTERVAL = 8000
@@ -8,6 +9,7 @@ const FADE_DURATION = 0.6
 export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
   const reduced = useReducedMotion()
   const [active, setActive] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
 
   const prev = useCallback(() => {
     setActive((i) => (i === 0 ? images.length - 1 : i - 1))
@@ -18,10 +20,15 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
   }, [images.length])
 
   useEffect(() => {
-    if (reduced || images.length < 2) return
+    if (reduced || images.length < 2 || lightboxOpen) return
     const id = setInterval(next, AUTOPLAY_INTERVAL)
     return () => clearInterval(id)
-  }, [reduced, next, images.length])
+  }, [reduced, next, images.length, lightboxOpen])
+
+  const openLightbox = useCallback((index: number) => {
+    setActive(index)
+    setLightboxOpen(true)
+  }, [])
 
   const dotBase =
     'carousel-dot rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all duration-200'
@@ -47,16 +54,23 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
             }}
             aria-hidden={i === active ? undefined : true}
           >
-            <img
-              src={img.src}
-              width={img.width}
-              height={img.height}
-              alt={img.alt}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchPriority={i === 0 ? 'high' : 'auto'}
-              decoding="async"
-              className="h-full w-full object-contain"
-            />
+            <button
+              type="button"
+              className="focus-visible:ring-primary h-full w-full cursor-zoom-in focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              aria-label={`Ampliar imagem: ${img.alt}`}
+              onClick={() => openLightbox(i)}
+            >
+              <img
+                src={img.src}
+                width={img.width}
+                height={img.height}
+                alt={img.alt}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+                className="h-full w-full object-contain"
+              />
+            </button>
           </div>
         ))}
       </div>
@@ -113,6 +127,14 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
           />
         ))}
       </div>
+
+      <ImageLightbox
+        images={images}
+        index={active}
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        onIndexChange={setActive}
+      />
     </div>
   )
 }
